@@ -31,6 +31,17 @@
 
 ## Entries
 
+### Add the Sprint 3 cedar carpentry minigame with manual bow drilling
+
+- **Status** Ready for this commit on `codex/sprint-3-carpentry`
+- **Recorded at** 2026-12-17T22:16:03+02:00
+- **Work by** Codex at the project user's request. User approved stepped carving with undo, new matching tool art and per-joint scoring. User authorized commit and push. Git author and committer are anthonymerhy. Git author date is 2026-12-17T22:16:03+02:00.
+- **Changes** HarborStory opens CarpentryScreen from the Harbor2D cedar hotspot. CarpentryScreen.Joints handles the second half. Harbor.uss styles the overlay. DyeScreen exposes its illustrated star painter internally for reuse. Resources/Harbor2D/Carpentry contains 25 exports from the designer's SCREENS SEQUENCE F (pages 19–20, 24–28, 30–37, 39–41, 44, 46–47), plus an ImageGen bow, spindle and peg based on the designer's hand tools. The drill is an illustrative reconstruction.
+- **Gameplay** Stretch the cord, avoid splits and knots, then make six alternating vertical strokes per cut. Mark both centers with the awl, place the tenons and watch the chisel demonstration. Widen and deepen each pocket, undo and retest by dragging the upper plank down. Drill four holes, insert four pegs and tap them flush. The fourth peg records completion. Each joint without a failed fit, overcut, undo or drilling overshoot earns another star. Best score lasts for this harbor session. Export timber remains separate from the repair and no cargo changes were made.
+- **Bow drill** User approved replacing the motor-like sound and automatic drilling. CarpentryScreen.Drill pins the spindle to a ring. Horizontal bow strokes grow the hole over 42% cumulative work surface width with 6% travel each side. Motion triggers a synthesized wood scrape that fades at rest. Release within half a second of green. Early releases retain progress. Overruns flash red and reset only that hole, losing the affected joint's bonus once.
+- **Verification** All five updated carpentry Play Mode tests passed in an isolated Unity project, including stationary pauses, stroke progress, early release, overshoot and final scores. Manual sound and visual review pending. Before timed drilling, all four CarpentryTests passed in an isolated Unity 6 Play Mode run including cancellation and one-, two- and three-star repairs. Overall 10 of 11 passed. The previously failing 3D HarborLoopTests.PlayerSettlesOnTheGroundAtSpawn still failed its grounded assertion. Git diff whitespace check passed.
+- **Follow-up** Manual visual review of the new late stages is pending. Offcuts are shaded. Cargo progression remains Sprint 4 work.
+
 ### Hide the rectangular hover frame on harbor minigames
 
 - **Status:** Ready for this commit

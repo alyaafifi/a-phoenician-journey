@@ -23,12 +23,11 @@ namespace PhoenicianJourney.UI
         private Texture2D blurredFrame;
         private StoryAudio storyAudio;
         private TradeState trade;
-        private bool cedarRepaired;
+        private CarpentryScreen carpentry;
 
         private void OnEnable()
         {
             trade = new TradeState();
-            cedarRepaired = false;
             storyAudio = GetComponent<StoryAudio>();
             if (storyAudio == null)
             {
@@ -48,6 +47,7 @@ namespace PhoenicianJourney.UI
             root.Add(frame);
             root.RegisterCallback<GeometryChangedEvent>(FitFrame);
             dye = new DyeScreen(frame);
+            carpentry = new CarpentryScreen(frame);
             cargo = new CargoScreen(frame, trade);
             ShowTitle();
         }
@@ -257,7 +257,7 @@ namespace PhoenicianJourney.UI
             controls.Add(banner);
             AddHotspot("dye", "Purple dye", "harbor-left", 0, 40, 28, 60, OpenDye);
             AddHotspot("ship", "Ship loading & routes", "harbor-ship", 39, 33, 23, 43, ShowShip);
-            AddHotspot("cedar", cedarRepaired ? "Cedar carpentry · repaired" : "Cedar carpentry",
+            AddHotspot("cedar", carpentry.Repaired ? "Cedar carpentry · repaired" : carpentry.PlankReady ? "Cedar carpentry · plank cut" : "Cedar carpentry",
                 "harbor-right", 72, 37, 27, 49, ShowCarpentry);
         }
 
@@ -276,27 +276,15 @@ namespace PhoenicianJourney.UI
                 "Load the ship", OpenCargo, "Read shipping order", ShowLetter, "Back to ship", ShowShip);
         }
 
-        private void ShowCarpentry() => ShowPlankChoices("This boat needs a replacement plank. Choose one that spans the gap.");
-
-        private void ShowPlankChoices(string instruction) =>
-            ShowCard("harbor-right", "Cedar carpentry", instruction, "Short plank",
-                () => ShowPlankChoices("That plank leaves part of the gap open. Try a longer one."),
-                "Matching plank", AlignPlank, "Return to harbor", ShowHarbor);
-
-        private void AlignPlank() =>
-            ShowCard("harbor-right", "Cedar carpentry", "Turn the plank so its long edge follows the hull.",
-                "Across the hull", () => ShowCard("harbor-right", "Cedar carpentry",
-                    "Across the hull, the plank won’t follow the seam.", "Try again", AlignPlank, "Return to harbor", ShowHarbor),
-                "Along the hull", FitPlank, "Return to harbor", ShowHarbor);
-
-        private void FitPlank() =>
-            ShowCard("harbor-right", "Cedar carpentry", "The edges line up with the neighboring planks.",
-                "Fit the plank", () =>
-                {
-                    cedarRepaired = true;
-                    ShowCard("harbor-right", "Repair complete", "The new plank closes the gap in the hull.",
-                        "Return to harbor", ShowHarbor);
-                }, "Return to harbor", ShowHarbor);
+        private void ShowCarpentry()
+        {
+            controls.SetEnabled(false);
+            carpentry.Open(() =>
+            {
+                ShowHarbor();
+                controls.Q<Button>("cedar")?.Focus();
+            });
+        }
 
         private void OpenDye()
         {
