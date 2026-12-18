@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using PhoenicianJourney.Audio;
 using PhoenicianJourney.Trade;
@@ -18,7 +19,8 @@ namespace PhoenicianJourney.UI
         private VisualElement frame;
         private VisualElement controls;
         private DyeScreen dye;
-        private CargoScreen cargo;
+        private VoyageScreen voyage;
+        private VoyageSession voyageSession;
         private Coroutine transition;
         private Texture2D blurredFrame;
         private StoryAudio storyAudio;
@@ -48,7 +50,9 @@ namespace PhoenicianJourney.UI
             root.RegisterCallback<GeometryChangedEvent>(FitFrame);
             dye = new DyeScreen(frame);
             carpentry = new CarpentryScreen(frame);
-            cargo = new CargoScreen(frame, trade);
+            // One voyage per story run: progress survives closing the ship screen, and a new run starts fresh.
+            voyageSession = new VoyageSession();
+            voyage = new VoyageScreen(frame, voyageSession, () => trade.MarkShipmentSent());
             ShowTitle();
         }
 
@@ -239,10 +243,15 @@ namespace PhoenicianJourney.UI
             new LetterScreen(controls, ShowHarbor, storyAudio);
         }
 
+        /// <summary>The decoded letter over the ship card. Closing it returns to the same card.</summary>
         private void ShowLetter()
         {
-            string order = string.Join("\n\n", Shipment.SampleOrder.Select(line => line.Text));
-            ShowCard("decode-letter", "Shipping order", order, "Return to harbor", ShowHarbor);
+            controls.SetEnabled(false);
+            VoyageScreen.ShowLetterOverlay(frame, () =>
+            {
+                ShowShip();
+                controls.Q<Button>("ship-letter")?.Focus();
+            });
         }
 
         private void ShowHarbor()
@@ -250,9 +259,13 @@ namespace PhoenicianJourney.UI
             storyAudio.StartHarborAmbience();
             storyAudio.StopVoice();
             SetFrame("harbor");
-            var banner = new Label(trade.ShipmentSent
-                ? "Shipment sent"
-                : trade.DyeTaskComplete ? "Purple cloth is ready to load" : "Byblos harbor");
+            bool cloth = trade.DyeTaskComplete;
+            bool cedar = carpentry.Repaired;
+            var banner = new Label(trade.ShipmentSent ? "The ship has sailed"
+                : cloth && cedar ? "Both orders are ready to load"
+                : cloth ? "Purple cloth is ready"
+                : cedar ? "The hull is repaired"
+                : "Byblos harbor");
             banner.AddToClassList("story-banner");
             controls.Add(banner);
             AddHotspot("dye", "Purple dye", "harbor-left", 0, 40, 28, 60, OpenDye);
@@ -261,19 +274,64 @@ namespace PhoenicianJourney.UI
                 "harbor-right", 72, 37, 27, 49, ShowCarpentry);
         }
 
-        private void ShowShip() =>
-            ShowCard("ship", "Cargo ship", "Read the shipping order, explore the routes, or load the hold.",
-                "Load the ship", OpenCargo, "Learn trade routes", ShowRoutes, "Return to harbor", ShowHarbor);
-
-        private void ShowRoutes()
+        /// <summary>
+        /// The ship card. Loading opens once both workshop products are ready; until then the card
+        /// points to the missing job. The letter and the map can be read at any time.
+        /// </summary>
+        private void ShowShip()
         {
-            string routes = string.Join("\n\n", Shipment.SampleOrder.Select(line =>
+            voyageSession.UpdateWorkshops(trade.DyeTaskComplete, carpentry.Repaired);
+            var choices = new List<(string Text, Action Run, string Name)>();
+            string line;
+            switch (voyageSession.Phase)
             {
-                var destination = TradeCatalog.Destinations[line.Destination];
-                return $"{TradeCatalog.Products[line.Product].Name} · Byblos to {destination.Name}\n{destination.Route}";
-            }));
-            ShowCard("ship", "Trade routes", routes + "\n\nThese are reconstructed routes for this order.",
-                "Load the ship", OpenCargo, "Read shipping order", ShowLetter, "Back to ship", ShowShip);
+                case VoyagePhase.Locked:
+                    line = "The foreman needs both orders before the crew can load."
+                        + (trade.DyeTaskComplete ? string.Empty : " The purple cloth isn't dyed yet.")
+                        + (carpentry.Repaired ? string.Empty : " The hull still needs its new plank.");
+                    if (!trade.DyeTaskComplete)
+                        choices.Add(("Visit the dyer", OpenDye, "ship-dyer"));
+                    if (!carpentry.Repaired)
+                        choices.Add(("Finish the repair", ShowCarpentry, "ship-repair"));
+                    break;
+                case VoyagePhase.Stow when voyageSession.PlacedCount == 0 && !voyageSession.BriefingSeen:
+                    line = "Both orders are ready. The crew is waiting to load the ship.";
+                    choices.Add(("Load the ship", OpenVoyage, "ship-load"));
+                    break;
+                case VoyagePhase.Sailing:
+                case VoyagePhase.Delivered:
+                case VoyagePhase.Returning:
+                    line = "The ship has sailed with all five cargoes.";
+                    choices.Add(("See the voyage", OpenVoyage, "ship-load"));
+                    break;
+                default:
+                    line = "The crew is waiting for you to finish loading and plan the voyage.";
+                    choices.Add(("Continue", OpenVoyage, "ship-load"));
+                    break;
+            }
+
+            choices.Add(("Read letter", ShowLetter, "ship-letter"));
+            choices.Add(("Explore map", OpenMap, "ship-map"));
+            choices.Add(("Back", ShowHarbor, "story-back"));
+            ShowChoices("ship", "Cargo ship", line, choices);
+        }
+
+        private void ShowChoices(string art, string speaker, string line, List<(string Text, Action Run, string Name)> choices)
+        {
+            SetFrame(art);
+            var card = new VisualElement();
+            card.AddToClassList("story-card");
+            var heading = new Label(speaker);
+            heading.AddToClassList("story-speaker");
+            card.Add(heading);
+            card.Add(new Label(line));
+            var actions = new VisualElement();
+            actions.AddToClassList("story-actions");
+            foreach (var choice in choices)
+                actions.Add(new Button(choice.Run) { text = choice.Text, name = choice.Name });
+            card.Add(actions);
+            controls.Add(card);
+            actions.Q<Button>()?.Focus();
         }
 
         private void ShowCarpentry()
@@ -298,13 +356,24 @@ namespace PhoenicianJourney.UI
             });
         }
 
-        private void OpenCargo()
+        private void OpenVoyage()
         {
+            voyageSession.UpdateWorkshops(trade.DyeTaskComplete, carpentry.Repaired);
             controls.SetEnabled(false);
-            cargo.Open(() =>
+            voyage.Open(() =>
             {
                 ShowHarbor();
                 controls.Q<Button>("ship")?.Focus();
+            });
+        }
+
+        private void OpenMap()
+        {
+            controls.SetEnabled(false);
+            voyage.OpenMap(() =>
+            {
+                ShowShip();
+                controls.Q<Button>("ship-map")?.Focus();
             });
         }
 

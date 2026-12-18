@@ -24,6 +24,12 @@ namespace PhoenicianJourney.UI
             ("rb hnpṭ", "The harbor foreman"),
         };
 
+        /// <summary>
+        /// The decoded letter in English, line by line, for screens that let the player re-read the order.
+        /// Read-only view of the same lines the puzzle uses.
+        /// </summary>
+        internal static IReadOnlyList<string> EnglishLines { get; } = Array.AsReadOnly(Lines.Select(line => line.English).ToArray());
+
         private static readonly (string Reading, string Meaning)[] Glossary =
         {
             ("gbl", "Byblos"), ("ʾny", "ship"), ("kty", "Kition"), ("mṣrm", "Egypt"),
