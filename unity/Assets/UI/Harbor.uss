@@ -809,3 +809,414 @@
     height: 27px;
     margin-right: 4px;
 }
+
+.carpentry-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    background-color: #291722;
+    background-size: 100% 100%;
+}
+
+.carpentry-piece {
+    position: absolute;
+    background-size: 100% 100%;
+}
+
+.story-card.carpentry-card {
+    bottom: auto;
+    top: 3%;
+    left: 3%;
+    right: auto;
+    width: 62%;
+    max-width: 640px;
+}
+
+.timber-window {
+    border-width: 3px;
+    border-color: #ffe6b3;
+    background-color: rgba(91, 22, 24, 0.26);
+}
+
+.timber-window.sound {
+    border-color: #dcffb0;
+    background-color: rgba(128, 224, 125, 0.2);
+}
+
+.joint-guide, .joint-hole {
+    border-radius: 200px;
+    border-width: 3px;
+    border-color: #ffe69d;
+    background-color: rgba(70, 22, 20, 0.48);
+}
+
+.joint-guide.aligned {
+    border-color: #cfff9f;
+    background-color: rgba(100, 210, 98, 0.6);
+}
+
+.joint-hole {
+    border-color: #79351e;
+    background-color: #361923;
+}
+
+.joint-hole.flush {
+    background-color: #edac54;
+    border-color: #9f4824;
+}
+
+.joint-pocket {
+    background-color: #532021;
+    border-width: 3px;
+    border-color: #852f1c;
+    border-left-color: #bd552a;
+    border-bottom-width: 0;
+}
+
+.joint-template {
+    border-width: 2px;
+    border-color: #ffdf97;
+    background-color: rgba(255, 173, 79, 0.1);
+}
+
+.joint-cut {
+    position: absolute;
+    top: 29%;
+    width: 11.5%;
+    height: 9%;
+    background-color: #482235;
+    border-color: #edb663;
+    border-width: 2px;
+    border-radius: 7px;
+    color: #fff0c4;
+    font-size: 16px;
+}
+
+.joint-cut:hover {
+    background-color: #75334b;
+}
+
+/* Sprint 4 · Load the ship and chart the voyage. Everything is scoped under .voyage. */
+
+.voyage-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    background-color: #291722;
+}
+
+.voyage-stage {
+    background-size: 100% 100%;
+}
+
+.voyage .story-card.voyage-card-top {
+    bottom: auto;
+    top: 2%;
+    left: 2%;
+    right: auto;
+    width: 52%;
+    max-width: 620px;
+}
+
+.voyage .story-card.voyage-card-side {
+    bottom: 3%;
+    top: auto;
+    left: 2%;
+    right: auto;
+    width: 36%;
+}
+
+.voyage-toolbar {
+    position: absolute;
+    right: 2%;
+    bottom: 2%;
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 8px;
+    background-color: rgba(32, 20, 27, 0.9);
+    border-radius: 8px;
+}
+
+.voyage-toolbar Label {
+    color: #fff1dd;
+    margin-right: 8px;
+    -unity-font-style: bold;
+}
+
+.voyage-toolbar Button, .voyage-merchant Button, .voyage-overlay-panel Button {
+    padding: 4px 10px;
+    background-color: #f5d294;
+    color: #2d1a20;
+}
+
+.voyage-toolbar Button:focus, .voyage-merchant Button:focus, .voyage-overlay-panel Button:focus {
+    border-color: #b981c1;
+}
+
+.voyage-piece {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0);
+    background-size: 100% 100%;
+}
+
+.voyage-piece:hover, .voyage-piece:focus {
+    border-width: 2px;
+    border-color: #ffe6b3;
+}
+
+.voyage-piece.is-selected {
+    border-width: 3px;
+    border-color: #ffd36b;
+    background-color: rgba(255, 211, 107, 0.2);
+}
+
+.voyage-piece.is-below-deck {
+    opacity: 0.85;
+}
+
+.voyage-zone {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border-width: 2px;
+    border-radius: 8px;
+    border-color: rgba(255, 230, 179, 0);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.voyage-zone:hover, .voyage-zone:focus {
+    border-color: #ffe6b3;
+    background-color: rgba(255, 230, 179, 0.16);
+}
+
+.voyage-zone-label {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: -40%;
+    right: -40%;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background-color: rgba(32, 20, 27, 0.92);
+    color: #fff1dd;
+    font-size: 12px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.voyage-zone:hover > .voyage-zone-label, .voyage-zone:focus > .voyage-zone-label {
+    display: flex;
+}
+
+.voyage-zone.is-wrong {
+    border-color: #ff7b6b;
+    background-color: rgba(255, 90, 70, 0.22);
+}
+
+.voyage-zone.is-flash {
+    border-color: #b7f59a;
+    background-color: rgba(150, 240, 130, 0.28);
+}
+
+.voyage-ring {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border-width: 3px;
+    border-radius: 50%;
+    border-color: #3e2a1b;
+    background-color: #d9b26e;
+}
+
+.voyage-ring:hover, .voyage-ring:focus {
+    border-color: #fff1dd;
+}
+
+.voyage-ring.is-selected {
+    border-color: #ffffff;
+    background-color: #ffd36b;
+}
+
+.voyage-ghost, .voyage-badge, .voyage-ship {
+    position: absolute;
+    background-size: 100% 100%;
+}
+
+.voyage-ghost {
+    opacity: 0.85;
+}
+
+.voyage-port {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border-width: 3px;
+    border-radius: 50%;
+    border-color: rgba(255, 241, 221, 0);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.voyage-port:hover, .voyage-port:focus {
+    border-color: #fff1dd;
+    background-color: rgba(255, 241, 221, 0.25);
+}
+
+.voyage-port.is-stop {
+    border-color: #7a2236;
+}
+
+.voyage-port.is-selected {
+    border-color: #ffd36b;
+    background-color: rgba(255, 211, 107, 0.35);
+}
+
+.voyage-port.is-wrong {
+    border-color: #d23a2a;
+    background-color: rgba(210, 58, 42, 0.35);
+}
+
+.voyage-port.is-delivered {
+    border-color: #3f8a3a;
+    background-color: rgba(80, 170, 70, 0.35);
+}
+
+.voyage-count-badge {
+    position: absolute;
+    right: -6px;
+    top: -6px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background-color: #7a2236;
+    color: #fff1dd;
+    font-size: 11px;
+    -unity-font-style: bold;
+}
+
+.voyage-tray {
+    position: absolute;
+    left: 40%;
+    right: 2%;
+    bottom: 3%;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 6px;
+    border-radius: 8px;
+    background-color: rgba(32, 20, 27, 0.88);
+}
+
+.voyage-good {
+    width: 18%;
+    margin: 0 3px;
+    padding: 4px;
+    align-items: center;
+    border-width: 2px;
+    border-radius: 8px;
+    border-color: rgba(0, 0, 0, 0);
+    background-color: rgba(245, 210, 148, 0.12);
+}
+
+.voyage-good:hover, .voyage-good:focus {
+    border-color: #fff1dd;
+}
+
+.voyage-good.is-selected {
+    border-color: #ffd36b;
+    background-color: rgba(255, 211, 107, 0.28);
+}
+
+.voyage-good.is-assigned {
+    opacity: 0.55;
+}
+
+.voyage-good-image {
+    width: 100%;
+    height: 44px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.voyage-good-label {
+    color: #fff1dd;
+    font-size: 12px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.voyage-merchant {
+    position: absolute;
+    top: 3%;
+    right: 3%;
+    width: 36%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: rgba(32, 20, 27, 0.94);
+}
+
+.voyage-merchant.is-left {
+    right: auto;
+    left: 3%;
+}
+
+.voyage-merchant Label {
+    color: #fff1dd;
+    white-space: normal;
+    margin-bottom: 4px;
+}
+
+.voyage-stop-number {
+    position: absolute;
+    padding: 0 6px;
+    border-radius: 10px;
+    background-color: #7a2236;
+    color: #fff1dd;
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.voyage-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(21, 13, 24, 0.6);
+}
+
+.voyage-overlay-panel {
+    width: 62%;
+    max-height: 84%;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background-color: #36192b;
+}
+
+.voyage-overlay-panel Label {
+    color: #fff1dd;
+    white-space: normal;
+    margin-bottom: 6px;
+}
+
+.voyage-letter-line.is-relevant {
+    padding-left: 6px;
+    border-left-width: 3px;
+    border-left-color: #f4c878;
+    background-color: rgba(255, 229, 168, 0.18);
+}
+
+.voyage-overlay-panel .voyage-note {
+    color: #d2bfc6;
+    font-size: 13px;
+}

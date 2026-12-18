@@ -38,3 +38,25 @@ The two destination choices offered for each good are Kition (Cyprus) and Egypt 
 - No source here dates the Byblos dye stall. The workshop evidence and its dates are in the [harbor art brief](HARBOR_ART_BRIEF.md).
 
 *Sources accessed 11 November 2026.*
+
+# Sprint 4 voyage · five deliveries
+
+**Scope** · The Sprint 4 order: two rolls of purple cloth, cedar boards, wine, olive oil and glass beads, delivered from Byblos to five ports on one voyage. **Prepared by** · Programmer B (alyaafifi), 18 December 2026. The full source entries are in the [source register](SOURCES.md#sprint-4-voyage-ports-and-goods). This section replaces the Sprint 2 sample (wine to Egypt) for the 2D story only. The Sprint 2 sample stays as it was in its original demo.
+
+**Fictional teaching choices** · The merchants and their requests, the quantities, the six stowage slots, the ring positions, and the single voyage are all invented. The corridor order Byblos → Kition → Egypt → Carthage → Caere → Gadir is the designer's teaching order. The game scores it by place in that list, so "Extra sailing" counts steps backward along the corridor. It is not a distance in nautical miles and does not claim to be the fastest historical route. The map is schematic: port positions on it are never used as coordinates.
+
+| Delivery | Stowage in the game | Evidence status |
+| --- | --- | --- |
+| **Purple cloth × 2 → Kition, Cyprus** | Dry locker at the stern (two rolls, fore and aft) | Unchanged from Sprint 2 and taken from letter lines 3–4. See the table above. |
+| **Cedar boards → Egypt** | Low in the middle of the hold, over the hatch | **Establishes:** Byblos's long timber trade with Egypt ([UNESCO, Byblos](https://whc.unesco.org/en/list/295/)). **Reconstructed:** One bundle, one ship, and the stowage from letter lines 5–6. |
+| **Wine → Carthage** | Padded rack forward of the mast | **Regional comparison:** The excavators read the 8th-century BCE Ashkelon wine cargoes as bound for "Egypt or Carthage" ([Ballard et al. 2002](https://www.journals.uchicago.edu/doi/10.2307/4126241)). Carthage was a 9th-century BCE Phoenician foundation ([UNESCO](https://whc.unesco.org/en/list/37/)). **Reconstructed:** The rack and the pair of jars. |
+| **Olive oil → Caere, Etruria** | Its own braced rack, toward the bow | **Regional comparison:** 7th-century BCE Ekron produced olive oil far beyond local needs ([Gitin, *Biblical Archaeology Review*](https://library.biblicalarchaeology.org/?p=70636)), but Ekron was Philistine. Caere's port, Pyrgi, has Phoenician–Etruscan bilingual tablets from about 500 BCE ([Museo Nazionale Etrusco](https://museoetru.it/masterpieces/lamine-doro-da-pyrgi)), later than the game period. **Reconstructed:** That Caere asked for oil, and keeping oil away from cloth. |
+| **Glass beads → Gadir, Iberia** | Protected chest, away from the jars | **Establishes:** Phoenician settlement at Gadir from about the 9th century BCE ([Teatro Cómico report](https://juntadeandalucia.es/cultura/tabula/bitstream/20.500.11947/6751/1/AAA_2006_043_pajuelosaez_teatrocomicocadiz_cadiz_borrador.pdf)). **Regional comparison:** Glass eye beads traded by Phoenicians reached southern Portugal ([Gomes 2023](https://tp.revistas.csic.es/index.php/tp/article/download/971/1069?inline=1)). **Reconstructed:** A box of beads for Gadir's jewellers. |
+
+## Open questions for review
+
+- Ask Programmer A or a specialist whether an Iron Age Phoenician source names olive oil as a cargo westward. Ekron is the closest evidence found here.
+- The Pyrgi tablets are about a century after the game period. If that gap matters, Caere's role could be explained as Etruscan demand for eastern goods instead.
+- Read the full *AJA* 2002 article before claiming more than "Egypt or Carthage" for the Ashkelon wine.
+
+*Sources accessed 18 December 2026.*

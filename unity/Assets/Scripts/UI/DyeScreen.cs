@@ -300,7 +300,7 @@ namespace PhoenicianJourney.UI
             meterStatus.text = band == 0 ? "Too early" : band == 6 ? "Too late" : $"{score} of 3";
         }
 
-        private static void DrawStar(MeshGenerationContext context, VisualElement star)
+        internal static void DrawStar(MeshGenerationContext context, VisualElement star)
         {
             bool earned = star.ClassListContains("is-earned");
             var painter = context.painter2D;

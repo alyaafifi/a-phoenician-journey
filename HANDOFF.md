@@ -31,6 +31,47 @@
 
 ## Entries
 
+### Add the Sprint 4 voyage: load, tie down, match merchants and sail five deliveries
+
+- **Status** Ready for this commit on `sprint-4-voyage`, a branch from `origin/codex/sprint-3-carpentry` (fa15ae6). The user authorized the commit and push. Merging into `main` waits for a decision with Programmer A. One merge of this branch brings in both Sprint 3 and Sprint 4.
+- **Recorded at** 2026-12-18T18:14:00+02:00
+- **Work by** Claude Code at the request of Programmer B (alyaafifi), following the Sprint 4 brief and art index from the team's zip. The user chose the brief's defaults: all five deliveries, loading unlocked after both workshops, reversible mistakes, a separate 2D screen, three stars, and index-based route scoring.
+- **Git author** alyaafifi. **Git committer** alyaafifi. **Git author date** 2026-12-18T18:14:00+02:00
+- **Purpose** Sprint 4 turns the cargo order into the main 2D activity after the dye and carpentry workshops. The player stows six pieces, ties them down, matches five goods to five merchants and plans the route Byblos → Kition → Egypt → Carthage → Caere → Gadir.
+- **Changes**
+  - `Scripts/Trade/VoyageOrder.cs` is the order table, with stable IDs for goods, pieces, slots, ports and rings. Two separate cloth pieces go to Kition (letter lines 3–4), cedar to Egypt (lines 5–6), wine to Carthage, oil to Caere and beads to Gadir. Route cost is the sum of index steps along the corridor. The best is 5.
+  - `Scripts/Trade/VoyageSession.cs` holds the rules, with no UI or frame timing. Phases run Locked → Stow → Secure → Match → Route → Sailing → Delivered → Returning. Every step can be undone. A dispatch rechecks everything.
+  - `Scripts/UI/VoyageScreen.cs`, `.Deck.cs` and `.Map.cs` draw it with UI Toolkit in the 1366×768 designer frame. The screens are briefing (designer pages 48–50), deck stowing by drag or tap, rope tying between rings, merchant matching on the map (page 52), route planning, the sailing animation, results and the return. Read letter opens an overlay with lines 3–6 highlighted and returns to the same view. Escape closes the overlay first, then the selection, then the screen.
+  - `HarborStory.cs` (Anthony's file) now opens VoyageScreen from the ship instead of the old CargoScreen, adds Read letter and Explore map, and updates the harbor banner. CargoScreen stays for the 3D scene. `LetterScreen.cs` exposes a read-only `EnglishLines` list.
+  - `Editor/VoyageArtImporter.cs` imports `Resources/Harbor2D/Voyage` (15 PNGs from the zip, tracked by LFS) with no mipmaps, clamped and uncompressed. `Harbor.uss` gains the `.voyage` styles.
+  - `SOURCES.md` has a new "Sprint 4 voyage" section. `CARGO_RESEARCH.md` has a per-delivery evidence table and open questions.
+- **Decisions**
+  - Stars: one for a correct load, one for matching all five on the first complete check, and one for a route with no extra sailing. Mistakes cost only the star.
+  - Route scoring never measures the illustrated map. The lines drawn on the map follow hand-placed sea lanes so they stay on water.
+  - On the map, the cargo icons sit to the right of each port dot, and the docked ship sits away from the printed name. This keeps them from covering the names.
+  - Merchant requests, slots, quantities and the single voyage are labelled as fictional teaching choices in the research files.
+  - The cloth rings sit above and below the two rolls, so the one rope runs across both of them. This change came from the user's play test.
+  - After a correct check, the route step tells the player to click the five ports in order and counts the stops chosen. A play test showed the next step was unclear.
+  - A drag needs the stage to capture the pointer, because a Button captures it first. A tap is then sent back to the button as a submit event.
+- **Technical skills used** C# and UI Toolkit (Painter2D, pointer capture, USS), Unity Test Framework in batch mode, AssetPostprocessor import settings, Git LFS, and primary-source research.
+- **Verification** Unity 6000.6.8f1 batch runs on 18 December 2026. Edit Mode: 40 of 40 passed, including 17 new VoyageTests covering all 120 route orders. Play Mode: 17 of 17 passed and 3 skipped. The skipped ones are the explicit `VoyageScreenshots` review fixture. The 5 new VoyageScreenTests cover perfect play, recoverable mistakes, drag drops, Escape order and resuming the voyage. `HarborLoopTests.PlayerSettlesOnTheGroundAtSpawn` passed in this run but failed in earlier ones, so treat it as unreliable. `VoyageScreenshots` rendered 19 steps at 1280×720, 1920×1080 and 1024×768 into the git-ignored `unity/Logs/VoyageScreenshots`. Those images were reviewed. `BuildScript.BuildWindowsStory` succeeded (201.8 MB) and the build ran 20 seconds with no errors in Player.log. `git diff --check` was clean.
+- **Sprint 5 integration** Subscribe to `VoyageSession.ReturnStarted` (`Action<VoyageResult>`). It fires once, when the player chooses Head home. `VoyageResult` gives `Stops`, `Receipts`, `Stars`, the three star flags, `RouteCost` and `ExtraSailing`. HarborStory creates the session in `OnEnable`, so the ending scene should hook in there. The return currently ends on a "Homeward bound" summary.
+- **Follow-up**
+  - No one has played the whole voyage by hand in the built game yet. In particular, drag feel on a touchpad has not been checked.
+  - Programmer A should review the historical notes, especially the oil to Caere evidence (the Ekron source is Philistine, and the Pyrgi tablets date to about 500 BCE).
+  - The 3D ground test should be investigated separately.
+
+### Add the Sprint 3 cedar carpentry minigame with manual bow drilling
+
+- **Status** Ready for this commit on `codex/sprint-3-carpentry`
+- **Recorded at** 2026-12-17T22:16:03+02:00
+- **Work by** Codex at the project user's request. User approved stepped carving with undo, new matching tool art and per-joint scoring. User authorized commit and push. Git author and committer are anthonymerhy. Git author date is 2026-12-17T22:16:03+02:00.
+- **Changes** HarborStory opens CarpentryScreen from the Harbor2D cedar hotspot. CarpentryScreen.Joints handles the second half. Harbor.uss styles the overlay. DyeScreen exposes its illustrated star painter internally for reuse. Resources/Harbor2D/Carpentry contains 25 exports from the designer's SCREENS SEQUENCE F (pages 19–20, 24–28, 30–37, 39–41, 44, 46–47), plus an ImageGen bow, spindle and peg based on the designer's hand tools. The drill is an illustrative reconstruction.
+- **Gameplay** Stretch the cord, avoid splits and knots, then make six alternating vertical strokes per cut. Mark both centers with the awl, place the tenons and watch the chisel demonstration. Widen and deepen each pocket, undo and retest by dragging the upper plank down. Drill four holes, insert four pegs and tap them flush. The fourth peg records completion. Each joint without a failed fit, overcut, undo or drilling overshoot earns another star. Best score lasts for this harbor session. Export timber remains separate from the repair and no cargo changes were made.
+- **Bow drill** User approved replacing the motor-like sound and automatic drilling. CarpentryScreen.Drill pins the spindle to a ring. Horizontal bow strokes grow the hole over 42% cumulative work surface width with 6% travel each side. Motion triggers a synthesized wood scrape that fades at rest. Release within half a second of green. Early releases retain progress. Overruns flash red and reset only that hole, losing the affected joint's bonus once.
+- **Verification** All five updated carpentry Play Mode tests passed in an isolated Unity project, including stationary pauses, stroke progress, early release, overshoot and final scores. Manual sound and visual review pending. Before timed drilling, all four CarpentryTests passed in an isolated Unity 6 Play Mode run including cancellation and one-, two- and three-star repairs. Overall 10 of 11 passed. The previously failing 3D HarborLoopTests.PlayerSettlesOnTheGroundAtSpawn still failed its grounded assertion. Git diff whitespace check passed.
+- **Follow-up** Manual visual review of the new late stages is pending. Offcuts are shaded. Cargo progression remains Sprint 4 work.
+
 ### Hide the rectangular hover frame on harbor minigames
 
 - **Status:** Ready for this commit
