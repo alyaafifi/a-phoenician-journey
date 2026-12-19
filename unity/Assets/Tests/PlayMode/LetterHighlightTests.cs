@@ -22,6 +22,7 @@ namespace PhoenicianJourney.Tests
         [UnitySetUp]
         public IEnumerator OpenLetter()
         {
+            completed = false;
             host = new GameObject("Letter test", typeof(AudioListener));
             var document = host.AddComponent<UIDocument>();
             document.panelSettings = ScriptableObject.CreateInstance<PanelSettings>();
@@ -79,6 +80,38 @@ namespace PhoenicianJourney.Tests
             Assert.That(Toggle.ClassListContains("letter-tip-target"), Is.False);
             Assert.That(Toggle.ClassListContains("letter-tip-pulse"), Is.False);
             Assert.That(completed, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator SkipGuideStopsNarrationAndShowsTheOrder()
+        {
+            Click(root.Q<Button>("letter-guide-skip"));
+            yield return null;
+            Assert.IsNull(host.GetComponent<StoryAudio>().CurrentVoice);
+            Assert.IsNull(root.Q("letter-game"));
+            Assert.IsFalse(completed);
+            for (int i = 1; i <= 8; i++)
+                StringAssert.Contains(LetterScreen.EnglishLines[i - 1], root.Q<Label>("voyage-letter-line-" + i).text);
+            var enter = root.Q<Button>("voyage-overlay-close");
+            Assert.AreEqual("Enter harbor", enter.text);
+            Click(enter);
+            Assert.IsTrue(completed);
+        }
+
+        [UnityTest]
+        public IEnumerator SkipWhileDecodingAlsoShowsTheOrder()
+        {
+            foreach (var step in new[] { "Next", "Next", "Next", "Alphabet facts", "Start decoding", "Got it" })
+            {
+                Click(PopupButton(step));
+                yield return null;
+            }
+            Click(root.Q<Button>("letter-finish"));
+            yield return null;
+            Assert.IsFalse(completed);
+            Assert.IsNotNull(root.Q("voyage-letter-overlay"));
+            Click(root.Q<Button>("voyage-overlay-close"));
+            Assert.IsTrue(completed);
         }
 
         [UnityTest]

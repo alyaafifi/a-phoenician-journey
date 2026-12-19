@@ -14,7 +14,7 @@ namespace PhoenicianJourney.Editor
 
         private void OnPreprocessTexture()
         {
-            if (!assetPath.StartsWith(Folder))
+            if (!assetPath.StartsWith(Folder) && !assetPath.StartsWith("Assets/Resources/Harbor2D/Ending/"))
             {
                 return;
             }

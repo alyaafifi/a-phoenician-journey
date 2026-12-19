@@ -104,6 +104,23 @@ namespace PhoenicianJourney.Audio
             PlayVoice(ClassroomFolder, cue, false);
         }
 
+        // Speech holds the current illustration until the recorded line finishes.
+        public float PlayDialogue(string cue)
+        {
+            StopVoice();
+            PlayVoice("Audio/Dialogue/", cue, false);
+            return voice.Source.clip == null ? 0f : voice.Source.clip.length;
+        }
+
+        public void PlayEndingEffect(string cue)
+        {
+            EnsureChannels();
+            effects.Reset();
+            var clip = Clip(cue, "Audio/Ending/");
+            if (clip != null)
+                effects.Source.PlayOneShot(clip, .8f);
+        }
+
         public void StartHarborAmbience()
         {
             EnsureChannels();

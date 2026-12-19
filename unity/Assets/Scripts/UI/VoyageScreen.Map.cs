@@ -647,11 +647,11 @@ namespace PhoenicianJourney.UI
             Animate(legPath, ArriveAtStop);
         }
 
-        private void Animate(List<Vector2> path, Action arrived)
+        private void Animate(List<Vector2> path, Action arrived, float fraction = 1f)
         {
             StopAnimation();
             int current = generation;
-            float total = PathLength(path);
+            float total = PathLength(path) * fraction;
             legDistance = 0;
             lastTick = Time.unscaledTime;
             animation = layer.schedule.Execute(() =>
@@ -729,18 +729,32 @@ namespace PhoenicianJourney.UI
             card.AddToClassList("voyage-card-side");
             heading.text = "Heading home";
             hint.text = "The holds are empty. The ship turns back toward Byblos.";
-            AddAction("Skip", () => Show(View.ReturnSummary), "voyage-skip");
+            AddAction("Skip", FinishReturn, "voyage-skip");
             var origin = session.Result?.ReturnOrigin ?? VoyagePort.Byblos;
             PlaceShipAt(origin);
             legPath = PathBetween(origin, VoyagePort.Byblos);
             FocusFirstAction();
             if (ReduceMotion || legPath.Count < 2)
             {
-                Show(View.ReturnSummary);
+                FinishReturn();
                 return;
             }
 
-            Animate(legPath, () => Show(View.ReturnSummary));
+            // Cut to the storm at sea, before the ship reaches Byblos.
+            Animate(legPath, FinishReturn, ending == null ? 1f : .55f);
+        }
+
+        private void FinishReturn()
+        {
+            if (view != View.Returning) return;
+            if (ending == null)
+            {
+                Show(View.ReturnSummary);
+                return;
+            }
+            // Close the voyage UI without briefly drawing the harbor or restarting birds.
+            exit = ending;
+            Close();
         }
 
         private void DrawMapLines(Painter2D painter, Func<Vector2, Vector2> px)

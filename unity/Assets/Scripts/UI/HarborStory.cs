@@ -10,7 +10,7 @@ using UnityEngine.UIElements;
 namespace PhoenicianJourney.UI
 {
     [RequireComponent(typeof(UIDocument))]
-    public sealed class HarborStory : MonoBehaviour
+    public sealed partial class HarborStory : MonoBehaviour
     {
         private const float FrameAspect = 1366f / 768f;
 
@@ -29,7 +29,6 @@ namespace PhoenicianJourney.UI
 
         private void OnEnable()
         {
-            trade = new TradeState();
             storyAudio = GetComponent<StoryAudio>();
             if (storyAudio == null)
             {
@@ -45,14 +44,21 @@ namespace PhoenicianJourney.UI
             frame.AddToClassList("story-frame");
             controls = new VisualElement { name = "story-controls" };
             controls.AddToClassList("story-controls");
-            frame.Add(controls);
             root.Add(frame);
             root.RegisterCallback<GeometryChangedEvent>(FitFrame);
+            StartStoryRun();
+        }
+
+        private void StartStoryRun()
+        {
+            frame.Clear();
+            frame.Add(controls);
+            trade = new TradeState();
             dye = new DyeScreen(frame);
-            carpentry = new CarpentryScreen(frame);
+            carpentry = new CarpentryScreen(frame, storyAudio);
             // One voyage per story run: progress survives closing the ship screen, and a new run starts fresh.
             voyageSession = new VoyageSession();
-            voyage = new VoyageScreen(frame, voyageSession, () => trade.MarkShipmentSent());
+            voyage = new VoyageScreen(frame, voyageSession, () => trade.MarkShipmentSent(), BeginEnding);
             ShowTitle();
         }
 
@@ -300,9 +306,12 @@ namespace PhoenicianJourney.UI
                     break;
                 case VoyagePhase.Sailing:
                 case VoyagePhase.Delivered:
-                case VoyagePhase.Returning:
                     line = "The ship has sailed with all five cargoes.";
                     choices.Add(("See the voyage", OpenVoyage, "ship-load"));
+                    break;
+                case VoyagePhase.Returning:
+                    line = "All five deliveries are complete. The crew has turned for Byblos.";
+                    choices.Add(("Journey home", OpenVoyage, "ship-load"));
                     break;
                 default:
                     line = "The crew is waiting for you to finish loading and plan the voyage.";

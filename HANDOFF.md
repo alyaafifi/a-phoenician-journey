@@ -31,6 +31,33 @@
 
 ## Entries
 
+### Complete the Harbor2D finale, add translation skip and prepare ElevenLabs dialogue
+
+- **Status** Ready for this commit on main. The user authorized committing and pushing the pre-animation work.
+- **Recorded at** 2026-12-19T20:08:57+02:00
+- **Work by** Codex at the project user's request. Git author and committer are anthonymerhy. Git author date is 2026-12-19T20:08:57+02:00.
+- **Scope** This commit includes the three work notes below, including the earlier Sprint 4 planning archive in art/sprint-4. The merged voyage supersedes the archive's proposals. The later speech integration supersedes the caption-only ending notes. The Mac app was rebuilt after the translation and timing changes. Local builds, portable ZIPs, recordings and recovery files are excluded.
+- **Checks** See the dated verification notes. The final Play Mode run passed 20 tests with three explicit screenshots skipped and the existing 3D ground failure. ElevenLabs recordings remain with Programmer B.
+
+### Add the translation shortcut and pace the shipwright demonstration for speech
+
+- **Status** Included in the pre-animation commit dated 2026-12-19T20:08:57+02:00.
+- **Recorded at** 2026-12-19T19:44:06+02:00
+- **Work by** Codex at the user's request. The user selected English review before the harbor, a slower automatic demonstration, and ElevenLabs dialogue for the ending and demonstration. Programmer B holds the key.
+- **Changes** LetterScreen offers Skip translation during the guide, tip and puzzle. It stops narration and reuses VoyageScreen's English order with Enter harbor. Normal completion retains Look around. CarpentryScreen and its Joints partial now show four demonstration frames for at least 1.2 seconds each, extending automatically to fit the shipwright. HarborStory supplies StoryAudio. HarborStory.Ending holds each spoken frame for its clip plus 0.15 seconds or the existing minimum.
+- **Audio handoff** [ELEVENLABS_HANDOFF.md](ELEVENLABS_HANDOFF.md) and tools/audio/dialogue-cues.json specify seven clips and private generation instructions. The portable ZIP is in output/ElevenLabs-Claude.zip. No new voice recordings are included. Generate into unity/Assets/Resources/Audio/Dialogue, audition them, bring along Unity metadata, and rebuild after import. Keep existing classroom and storm effects.
+- **Verification** Checked all seven texts and IDs against source and verified the ZIP. Unity Play Mode in isolation passed 20 tests including LetterHighlightTests, CarpentryTests and EndingTests. Three explicit screenshots skipped. The known 3D ground assertion failed again. Voice duration and pronunciation with the final WAVs remain unverified.
+
+### Complete the Harbor2D return voyage and classroom ending
+
+- **Status** Included in the pre-animation commit dated 2026-12-19T20:08:57+02:00.
+- **Recorded at** 2026-12-19T19:25:24+02:00
+- **Work by** Codex for the project user, who approved a timed storm, captions, Skip, replay, a fresh story and a harbor revisit.
+- **Changes** VoyageScreen and VoyageScreen.Map accept an ending callback from HarborStory. Head home still raises ReturnStarted once at departure. The UI cuts to the ending 55% along the return path, or immediately on map skip or reduced motion. Reopening a returning voyage resumes the trip from its final stop. The standalone voyage UI keeps its summary fallback.
+- **Presentation** HarborStory.Ending plays SCREENS SEQUENCE F pages 63–75 (Resources/Harbor2D/Ending) using unscaled timing. VoyageArtImporter preserves full frame resolution. StoryAudio plays original synthesized storm and desk impact WAVs under Resources/Audio/Ending and existing classroom ambience. Dialogue is caption-only. Harbor.uss styles captions and end controls. Skip ending and Escape reach the end card. Replay and Revisit harbor preserve deliveries. New story recreates the workshops, trade and voyage sessions.
+- **Verification** Isolated Unity 6000.6.8f1 run. 40/40 Edit Mode passed. 18 Play Mode passed including both new EndingTests exercising Harbor2D, all frames, replay, skip, revisit, restart and reduced motion. Three explicit screenshot cases skipped. The separate 3D HarborLoopTests.PlayerSettlesOnTheGroundAtSpawn failed its previously intermittent grounded assertion. Git diff whitespace check passed.
+- **Build** Built the single Harbor2D scene with a temporary editor helper targeting StandaloneOSX. Local ignored app under unity/Builds/MacStory launched headlessly for seven seconds with no logged exceptions. Manual visual and sound review and Windows build remain unverified.
+
 ### Add the Sprint 4 voyage: load, tie down, match merchants and sail five deliveries
 
 - **Status** Ready for this commit on `sprint-4-voyage`, a branch from `origin/codex/sprint-3-carpentry` (fa15ae6). The user authorized the commit and push. Merging into `main` waits for a decision with Programmer A. One merge of this branch brings in both Sprint 3 and Sprint 4.
@@ -60,6 +87,14 @@
   - No one has played the whole voyage by hand in the built game yet. In particular, drag feel on a touchpad has not been checked.
   - Programmer A should review the historical notes, especially the oil to Caere evidence (the Ekron source is Philistine, and the Pyrgi tablets date to about 500 BCE).
   - The 3D ground test should be investigated separately.
+
+### Prepare Sprint 4 ship loading and trade routes for Programmer B
+
+- **Status** Included in the pre-animation commit dated 2026-12-19T20:08:57+02:00.
+- **Recorded at** 2026-12-17T22:24:01+02:00
+- **Work by** Codex at the project user's request for an implementation plan and missing artwork to share with Programmer B's Claude.
+- **Scope** See [the Sprint 4 brief](art/sprint-4/SPRINT_4.md) and [visual index](art/sprint-4/ART.html). Designer contains SCREENS SEQUENCE F pages 48–62. Cargo contains six trimmed designer assets and five ImageGen concepts for individually movable goods. Based on the cargo Canva brief and decoded letter. Proposed scoring, workshop gating, slots and 2D integration are for approval. Preserve the separate 3D sample and reserve the storm for Sprint 5.
+- **Verification** Reviewed both Canva references, checked PDF exports, sprite alpha margins, index paths and portable ZIP integrity. No gameplay or Unity import changes. No new Unity tests run. Art approval, historical review of merchant text and implementation remain open.
 
 ### Add the Sprint 3 cedar carpentry minigame with manual bow drilling
 

@@ -1,4 +1,5 @@
 using System;
+using PhoenicianJourney.Audio;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -16,6 +17,7 @@ namespace PhoenicianJourney.UI
         private readonly VisualElement work = new VisualElement { name = "workbench" };
         private readonly Label heading = new Label();
         private readonly Label hint = new Label { name = "carpentry-hint" };
+        private readonly StoryAudio audio;
         private readonly Button next;
         private readonly Button undo;
         private readonly VisualElement stars = new VisualElement();
@@ -28,8 +30,9 @@ namespace PhoenicianJourney.UI
 
         public bool PlankReady { get; private set; }
 
-        public CarpentryScreen(VisualElement frame)
+        public CarpentryScreen(VisualElement frame, StoryAudio audio = null)
         {
+            this.audio = audio;
             screen.AddToClassList("carpentry-screen");
             screen.style.display = DisplayStyle.None;
             frame.Add(screen);
@@ -73,6 +76,7 @@ namespace PhoenicianJourney.UI
         private void Close()
         {
             demo?.Pause();
+            if (step == Step.Demo) audio?.StopVoice();
             DisposeDrill();
             Release(pointer);
             screen.style.display = DisplayStyle.None;

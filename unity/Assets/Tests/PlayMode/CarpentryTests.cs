@@ -173,10 +173,12 @@ namespace PhoenicianJourney.Tests
             Place("connector", 1);
             yield return null;
             Click(Next);
-            float deadline = Time.realtimeSinceStartup + 5;
+            float started = Time.realtimeSinceStartup;
+            float deadline = started + 9;
             while (work.Q("mortise-0") == null && Time.realtimeSinceStartup < deadline)
                 yield return null;
             Assert.IsNotNull(work.Q("mortise-0"));
+            Assert.GreaterOrEqual(Time.realtimeSinceStartup - started, 4.7f);
         }
 
         private void Chop(string name, int times)

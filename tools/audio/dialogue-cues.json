@@ -1,0 +1,117 @@
+{
+  "outputDir": "unity/Assets/Resources/Audio/Dialogue",
+  "outputFormat": "pcm_24000",
+  "voices": {
+    "teacher": {
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "note": "Alice, the opening teacher, now alert.",
+      "modelId": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.58,
+        "similarity_boost": 0.7,
+        "style": 0,
+        "use_speaker_boost": false,
+        "speed": 1
+      }
+    },
+    "student": {
+      "voiceId": "IKne3meq5aSn9XLyUdCD",
+      "note": "Charlie, the student answering the teacher.",
+      "modelId": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.72,
+        "style": 0,
+        "use_speaker_boost": true,
+        "speed": 1
+      }
+    },
+    "foreman": {
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "note": "Chris (premade, charming and down-to-earth), the harbor worker.",
+      "modelId": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.72,
+        "style": 0,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      }
+    },
+    "dockworker": {
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "note": "Callum (premade, husky, middle-aged), the dockworker.",
+      "modelId": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.72,
+        "style": 0,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      }
+    },
+    "narrator": {
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "note": "Brian (premade, deep, resonant and comforting), the tutorial narrator.",
+      "modelId": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.62,
+        "similarity_boost": 0.72,
+        "style": 0,
+        "use_speaker_boost": true,
+        "speed": 0.9
+      }
+    }
+  },
+  "cues": [
+    {
+      "id": "homebound",
+      "type": "speech",
+      "voice": "narrator",
+      "text": "On the way home to Byblos…",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "storm-warning",
+      "type": "speech",
+      "voice": "foreman",
+      "text": "Hold on!",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "teacher-wake",
+      "type": "speech",
+      "voice": "teacher",
+      "text": "Good morning, sailor. Enjoy your trip?",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "teacher-question",
+      "type": "speech",
+      "voice": "teacher",
+      "text": "Perhaps you can tell us where the purple cloth went.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "student-answer",
+      "type": "speech",
+      "voice": "student",
+      "text": "Kition, on Cyprus. And the cedar went to Egypt.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "teacher-reply",
+      "type": "speech",
+      "voice": "teacher",
+      "text": "Exactly.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "shipwright-demo",
+      "type": "speech",
+      "voice": "dockworker",
+      "text": "Take a little wood at a time. You can always cut deeper.",
+      "normalizePeak": 0.85
+    }
+  ]
+}

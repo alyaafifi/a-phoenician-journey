@@ -58,6 +58,7 @@ namespace PhoenicianJourney.UI
         private readonly Button highlightToggle;
         private readonly Label highlightNote = new Label();
         private readonly StoryAudio audio;
+        private readonly Action skipTranslation;
         private bool highlightsOn = true;
         private int selected = -1;
         private int solved;
@@ -66,6 +67,13 @@ namespace PhoenicianJourney.UI
         public LetterScreen(VisualElement parent, Action completed, StoryAudio audio)
         {
             this.audio = audio;
+            skipTranslation = () =>
+            {
+                if (screen.parent == null) return;
+                audio.StopVoice();
+                screen.RemoveFromHierarchy();
+                VoyageScreen.ShowLetterOverlay(parent, completed, "Enter harbor");
+            };
             screen.AddToClassList("letter-game");
             parent.Add(screen);
             content.AddToClassList("letter-game");
@@ -125,8 +133,11 @@ namespace PhoenicianJourney.UI
             }
 
             bank.Add(options);
-            finish = new Button(completed) { text = "Look around" };
-            finish.SetEnabled(false);
+            finish = new Button(() =>
+            {
+                if (solved == Lines.Length) completed();
+                else skipTranslation();
+            }) { text = "Skip translation", name = "letter-finish" };
             bank.Add(finish);
             content.Add(bank);
 
@@ -201,6 +212,7 @@ namespace PhoenicianJourney.UI
             var actions = new VisualElement();
             actions.AddToClassList("letter-help");
             actions.Add(gotIt);
+            actions.Add(new Button(skipTranslation) { text = "Skip translation", name = "letter-tip-skip" });
             panel.Add(actions);
             gotIt.Focus();
         }
@@ -283,6 +295,8 @@ namespace PhoenicianJourney.UI
             if (back != null)
                 actions.Add(new Button(() => Advance(back)) { text = "Back" });
             actions.Add(proceed);
+            if (solved < Lines.Length)
+                actions.Add(new Button(skipTranslation) { text = "Skip translation", name = "letter-guide-skip" });
             panel.Add(actions);
             backdrop.Add(panel);
             screen.Add(backdrop);
@@ -380,7 +394,7 @@ namespace PhoenicianJourney.UI
             tiles[line].RemoveFromClassList("letter-selected");
             selected = -1;
             solved++;
-            finish.SetEnabled(solved == Lines.Length);
+            if (solved == Lines.Length) finish.text = "Look around";
             feedback.text = solved == Lines.Length ? "You translated the letter." : $"Matched {solved} of {Lines.Length} lines.";
             if (solved == Lines.Length)
                 finish.Focus();

@@ -1220,3 +1220,39 @@
     color: #d2bfc6;
     font-size: 13px;
 }
+
+.ending-caption, .ending-skip {
+    position: absolute;
+    background-color: rgba(32, 17, 31, 0.92);
+    color: #fff1dd;
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+
+.ending-caption {
+    bottom: 6%;
+    max-width: 90%;
+    align-self: center;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    font-size: 19px;
+}
+
+.ending-skip {
+    right: 3%;
+    top: 4%;
+    border-color: #b58a65;
+}
+
+.ending-skip:hover, .ending-skip:focus {
+    border-color: #f5d294;
+    color: #f5d294;
+}
+
+.ending-actions {
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    bottom: 8%;
+    justify-content: center;
+}

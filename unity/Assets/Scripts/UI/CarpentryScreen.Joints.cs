@@ -218,16 +218,19 @@ namespace PhoenicianJourney.UI
         private void Demonstrate()
         {
             Paint(Step.Demo, "poised", "Shipwright", "Take a little wood at a time. You can always cut deeper.");
+            float seconds = audio?.PlayDialogue("shipwright-demo") ?? 0f;
+            int frameMs = Mathf.Max(1200, Mathf.CeilToInt((seconds + .2f) * 250));
             int frame = 0;
             demo = screen.schedule.Execute(() =>
             {
                 if (++frame == 4)
                 {
                     demo.Pause();
+                    audio?.StopVoice();
                     Carve();
                 }
                 else screen.style.backgroundImage = Art(frame == 1 ? "strike" : frame == 2 ? "chips" : "carved");
-            }).StartingIn(420).Every(420);
+            }).StartingIn(frameMs).Every(frameMs);
         }
 
         // Each tenon needs a socket three units wide and three units deep.

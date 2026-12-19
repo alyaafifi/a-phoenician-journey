@@ -48,13 +48,15 @@ namespace PhoenicianJourney.UI
         private readonly VisualElement toolbar = new VisualElement { name = "voyage-toolbar" };
         private readonly Label counter = new Label { name = "voyage-count" };
         private readonly VisualElement overlays = new VisualElement { name = "voyage-overlays", pickingMode = PickingMode.Ignore };
+        private readonly Action ending;
         private Action exit;
         private View view;
         private int briefingStep;
         private int generation;
 
-        public VoyageScreen(VisualElement frame, VoyageSession session, Action dispatched)
+        public VoyageScreen(VisualElement frame, VoyageSession session, Action dispatched, Action ending = null)
         {
+            this.ending = ending;
             this.session = session;
             this.dispatched = dispatched;
             screen.AddToClassList("voyage");
@@ -147,7 +149,7 @@ namespace PhoenicianJourney.UI
                     Show(View.Results);
                     break;
                 default:
-                    Show(View.ReturnSummary);
+                    Show(ending == null ? View.ReturnSummary : View.Returning);
                     break;
             }
         }
@@ -367,7 +369,7 @@ namespace PhoenicianJourney.UI
             PlaceShipAt(VoyagePort.Byblos);
             card.AddToClassList("voyage-card-side");
             heading.text = "Homeward bound";
-            hint.text = "The holds are empty and the ship turns for Byblos. The rest of the journey home comes later in the story.";
+            hint.text = "The holds are empty and the ship turns for Byblos. All five deliveries are complete.";
             if (session.Result != null)
             {
                 hint.text += $"\n\nStars earned: {session.Result.Stars} of 3.";
@@ -448,7 +450,7 @@ namespace PhoenicianJourney.UI
         }
 
         /// <summary>The decoded letter as its own small overlay, for the harbor's ship card.</summary>
-        public static void ShowLetterOverlay(VisualElement frame, Action closed)
+        public static void ShowLetterOverlay(VisualElement frame, Action closed, string closeLabel = "Back")
         {
             var shade = new VisualElement { name = "voyage-letter-overlay" };
             shade.AddToClassList("voyage");
@@ -465,7 +467,7 @@ namespace PhoenicianJourney.UI
             {
                 shade.RemoveFromHierarchy();
                 closed?.Invoke();
-            }) { text = "Back", name = "voyage-overlay-close" };
+            }) { text = closeLabel, name = "voyage-overlay-close" };
             row.Add(back);
             panel.Add(row);
             shade.RegisterCallback<KeyDownEvent>(evt =>
