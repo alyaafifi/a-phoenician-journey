@@ -15,8 +15,8 @@
       }
     },
     "student": {
-      "voiceId": "IKne3meq5aSn9XLyUdCD",
-      "note": "Charlie, the student answering the teacher.",
+      "voiceId": "bIHbv24MWmeRgasZH58o",
+      "note": "Will (premade, young and friendly), the student answering the teacher. Chosen over Charlie, who sounded too old.",
       "modelId": "eleven_multilingual_v2",
       "settings": {
         "stability": 0.55,

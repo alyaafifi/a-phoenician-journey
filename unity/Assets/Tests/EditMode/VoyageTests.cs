@@ -222,6 +222,24 @@ namespace PhoenicianJourney.Tests
         }
 
         [Test]
+        public void ReassigningToATakenPortSwapsOrReturnsTheOtherCargo()
+        {
+            var session = Secured();
+            session.TryAssign(VoyageGood.Wine, VoyagePort.Caere);
+            session.TryAssign(VoyageGood.Oil, VoyagePort.Carthage);
+            Assert.That(session.Reassign(VoyageGood.Oil, VoyagePort.Caere, out var displaced), Is.EqualTo(VoyageFailure.None));
+            Assert.That(displaced, Is.EqualTo(VoyageGood.Wine));
+            Assert.That(session.AssignmentOf(VoyageGood.Oil), Is.EqualTo(VoyagePort.Caere));
+            Assert.That(session.AssignmentOf(VoyageGood.Wine), Is.EqualTo(VoyagePort.Carthage), "the two cargoes swap");
+
+            Assert.That(session.Reassign(VoyageGood.Beads, VoyagePort.Caere, out displaced), Is.EqualTo(VoyageFailure.None));
+            Assert.That(displaced, Is.EqualTo(VoyageGood.Oil));
+            Assert.That(session.AssignmentOf(VoyageGood.Oil), Is.Null, "a cargo with no port of its own goes back to the tray");
+            Assert.That(session.Reassign(VoyageGood.Beads, VoyagePort.Byblos, out displaced), Is.EqualTo(VoyageFailure.NotADestination));
+            Assert.That(displaced, Is.Null);
+        }
+
+        [Test]
         public void IncompleteChecksDoNotCountAndMistakesCanBeFixed()
         {
             var session = Secured();

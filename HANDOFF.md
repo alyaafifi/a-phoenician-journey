@@ -31,6 +31,35 @@
 
 ## Entries
 
+### Voice the ending, shipwright and voyage, and let a dropped cargo swap merchants
+
+- **Status** Ready for this commit. The user authorized commit and push.
+- **Recorded at** 2026-12-19T22:45:00+02:00
+- **Work by** Claude Code at the request of Programmer B (alyaafifi). It covers Programmer A's ElevenLabs handoff, plus voices for the Sprint 4 loading and voyage that the user asked for after play-testing it silent. Git author and committer alyaafifi. Git author date 2026-12-19T22:45:00+02:00.
+- **Purpose** Voice the six spoken ending frames and the shipwright's chisel demonstration, using playback code that was already on main (`StoryAudio.PlayDialogue`, `HarborStory.Ending.cs`, `CarpentryScreen.Joints.cs`). Give the loading and voyage a spoken instruction at each step, so the player hears what to do. The user got stuck at the route step without it.
+- **Changes**
+  - `Resources/Audio/Dialogue` holds 19 WAVs (24 kHz mono, LFS) with their Unity metadata and the folder's `Dialogue.meta`: 7 lines from Programmer A's `dialogue-cues.json`, plus 12 from the new `tools/audio/voyage-cues.json`.
+  - `dialogue-cues.json` now uses Will (`bIHbv24MWmeRgasZH58o`) as the student.
+  - `VoyageScreen` takes an optional `StoryAudio`, which `HarborStory` passes in. The foreman (Chris) speaks once when loading, tie-down, matching, route planning and results open, when the fifth stop is chosen, and on Head home. Each merchant speaks their request when their card opens. Sailing and closing the screen stop speech.
+  - `VoyageScreenTests` adds a test for which line plays at each step.
+  - Matching fix: once all five ports had a cargo, a wrong match could only be fixed through a merchant card's Remove button, and the user could not find it. `VoyageSession.Reassign` now lets a cargo dropped (or tapped) on a taken port swap with that port's cargo. If the dropped cargo had no port, the other one goes back to the tray. `TryAssign` still refuses taken ports. The mismatch hint now says to click a red port and drag the right cargo onto it. A new edit-mode test covers the swap, and the mistakes play test fixes both wrong ports with one swap.
+  - `AUDIO_CUES.md` lists both casts with clip lengths.
+- **Decisions**
+  - The user found the proposed Charlie too old for the student after one test take and chose a younger premade voice. Only that line was regenerated, and Liam stays the young harbor worker.
+  - Only the main instruction of each step is voiced, not every hint, so lines don't repeat while the player retries. The merchants have five distinct premade voices (Matilda, George, Roger, Sarah, Lily).
+  - Imported clips use the same settings as the existing harbor and ending audio.
+- **Security** Each key was entered at a hidden prompt in a temporary script outside the repository and cleared afterwards. One key was pasted at a normal shell prompt by mistake. The user was asked to delete it and created a new one, and the line was removed from the local PowerShell history. A later key was lost when the laptop shut down, and the user was asked to delete it in the ElevenLabs dashboard. No key is in the repository.
+- **Verification** Unity 6000.6.8f1 batch runs on 19 December 2026.
+  - Edit Mode: 41 of 41 passed.
+  - Play Mode: 24 of 24 passed, with the 3 explicit screenshot captures skipped. The suites included the new voice test, VoyageScreenTests 6/6, EndingTests 4/4, CarpentryTests 5/5, LetterHighlightTests 4/4 and StoryAudioTests 2/2.
+  - The 3D `HarborLoopTests.PlayerSettlesOnTheGroundAtSpawn` passed in this final run but failed in the run before it, so it is flaky and unrelated to this change.
+  - A temporary probe confirmed all seven ending and shipwright clips load and play.
+  - The Windows 2D story build succeeded (252 MB) before the swap fix, which changes only scripts.
+- **Follow-up**
+  - No one has listened yet in the editor. Check the ending frame timing, that "Hold on!" is audible over the storm, and that speech stops on Skip ending and when leaving the shipwright demo or the voyage. Also check how Byblos and Kition are pronounced.
+  - All clips were made on the ElevenLabs free plan, recorded in `AUDIO_CUES.md`. The free plan requires crediting ElevenLabs and allows only non-commercial use, so add the credit to the game's credits or the presentation.
+  - `Assets/_Recovery/0.unity` is a Unity crash backup from the shutdown and is not part of this change.
+
 ### Animate Byblos harbor and match the missing hull plank to the carpentry repair
 
 - **Status** Ready for this commit. The user authorized committing Sprint 6.1 and merging it into main for publication.

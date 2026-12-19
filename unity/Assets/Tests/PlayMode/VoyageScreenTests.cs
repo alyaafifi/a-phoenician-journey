@@ -168,6 +168,65 @@ namespace PhoenicianJourney.Tests
         }
 
         [UnityTest]
+        public IEnumerator EachStepSpeaksOnceAndMerchantsSpeakTheirRequests()
+        {
+            screen.Close();
+            root.Clear();
+            var frame = new VisualElement();
+            frame.style.width = 1024;
+            frame.style.height = 576;
+            root.Add(frame);
+            var audio = host.AddComponent<Audio.StoryAudio>();
+            yield return null;
+            session = new VoyageSession();
+            session.UpdateWorkshops(true, true);
+            screen = new VoyageScreen(frame, session, () => dispatched++, null, audio);
+            screen.Open(() => closed++);
+            yield return null;
+
+            Assert.That(audio.CurrentVoice, Is.Null, "the illustrated briefing has no voice");
+            yield return PassBriefing();
+            Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-load"));
+            yield return StowAll();
+            Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-tie"));
+            yield return SecureAll();
+            Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-match"));
+            Click("voyage-open-map");
+            yield return null;
+            Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-match"));
+
+            Click($"port-{VoyagePort.Gadir}");
+            yield return null;
+            Assert.That(audio.CurrentVoice, Is.EqualTo("merchant-gadir"));
+            Click($"good-{VoyageGood.Beads}");
+            yield return null;
+            foreach (var good in VoyageOrder.Goods.Where(g => g != VoyageGood.Beads))
+            {
+                yield return Assign(good, VoyageOrder.Good(good).Destination);
+            }
+
+            Click("voyage-check");
+            yield return null;
+            Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-route"));
+            yield return Route(VoyageOrder.PreferredRoute.Take(4).ToArray());
+            Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-route"), "choosing stops stays quiet");
+            yield return Route(VoyageOrder.PreferredRoute.Last());
+            Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-route-ready"));
+
+            Click("voyage-set-sail");
+            yield return null;
+            Assert.That(audio.CurrentVoice, Is.Null, "sailing cuts the foreman off");
+            Click("voyage-skip");
+            yield return null;
+            Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-results"));
+            Click("voyage-head-home");
+            yield return null;
+            Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-head-home"));
+            screen.Close();
+            Assert.That(audio.CurrentVoice, Is.Null, "closing the screen stops speech");
+        }
+
+        [UnityTest]
         public IEnumerator PerfectPlayEarnsThreeStarsAndReturnsOnce()
         {
             foreach (var art in new[] { "p48-greeting", "p49-briefing", "p50-instructions", "p52-map", "p58-deck", "vessel", "cloth", "cedar", "wine", "oil", "beads" })
@@ -285,8 +344,6 @@ namespace PhoenicianJourney.Tests
             yield return Assign(VoyageGood.Cloth, VoyagePort.Kition);
             yield return Assign(VoyageGood.Cedar, VoyagePort.Egypt);
             yield return Assign(VoyageGood.Wine, VoyagePort.Caere);
-            yield return Assign(VoyageGood.Oil, VoyagePort.Caere);
-            Assert.That(Hint, Does.Contain("already expects the wine"));
             yield return Assign(VoyageGood.Oil, VoyagePort.Carthage);
             yield return Assign(VoyageGood.Beads, VoyagePort.Gadir);
             Click("voyage-check");
@@ -296,17 +353,18 @@ namespace PhoenicianJourney.Tests
             Assert.That(root.Q($"port-{VoyagePort.Kition}").ClassListContains("is-wrong"), Is.False);
             Assert.That(Hint, Does.Not.Contain("Carthage wants"), "hints never give the answer away");
 
-            // Fix only the two mistakes; the other matches stay.
-            Click($"port-{VoyagePort.Caere}");
+            // Remove still empties a merchant, and the cargo goes back to the tray.
+            Click($"port-{VoyagePort.Gadir}");
             yield return null;
             Click("voyage-merchant-remove");
             yield return null;
-            Click($"port-{VoyagePort.Carthage}");
-            yield return null;
-            Click("voyage-merchant-remove");
-            yield return null;
+            Assert.That(session.AssignmentOf(VoyageGood.Beads), Is.Null);
+            yield return Assign(VoyageGood.Beads, VoyagePort.Gadir);
+
+            // One drop on a red port swaps the two wrong cargoes; the other matches stay.
             yield return Assign(VoyageGood.Oil, VoyagePort.Caere);
-            yield return Assign(VoyageGood.Wine, VoyagePort.Carthage);
+            Assert.That(Hint, Does.Contain("wine moved to Carthage"));
+            Assert.That(session.AssignmentOf(VoyageGood.Wine), Is.EqualTo(VoyagePort.Carthage));
             Assert.That(session.AssignmentOf(VoyageGood.Cloth), Is.EqualTo(VoyagePort.Kition));
             Click("voyage-check");
             yield return null;

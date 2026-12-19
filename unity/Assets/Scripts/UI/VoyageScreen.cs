@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PhoenicianJourney.Audio;
 using PhoenicianJourney.Trade;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -49,13 +50,16 @@ namespace PhoenicianJourney.UI
         private readonly Label counter = new Label { name = "voyage-count" };
         private readonly VisualElement overlays = new VisualElement { name = "voyage-overlays", pickingMode = PickingMode.Ignore };
         private readonly Action ending;
+        private readonly StoryAudio audio;
+        private bool routeReadySpoken;
         private Action exit;
         private View view;
         private int briefingStep;
         private int generation;
 
-        public VoyageScreen(VisualElement frame, VoyageSession session, Action dispatched, Action ending = null)
+        public VoyageScreen(VisualElement frame, VoyageSession session, Action dispatched, Action ending = null, StoryAudio audio = null)
         {
+            this.audio = audio;
             this.ending = ending;
             this.session = session;
             this.dispatched = dispatched;
@@ -171,6 +175,7 @@ namespace PhoenicianJourney.UI
             }
 
             generation++;
+            audio?.StopVoice();
             StopAnimation();
             CancelPointer();
             overlays.Clear();
@@ -190,6 +195,7 @@ namespace PhoenicianJourney.UI
             StopAnimation();
             CancelPointer();
             ClearSelection();
+            var previous = view;
             view = next;
             layer.Clear();
             actions.Clear();
@@ -237,7 +243,74 @@ namespace PhoenicianJourney.UI
             }
 
             ropes.MarkDirtyRepaint();
+            SpeakOnEnter(previous, next);
         }
+
+        // Chris, the foreman, voices the main instruction of each step once, when the step opens.
+        // Redrawing the same step stays quiet; leaving the screen or skipping ahead cuts the line.
+        private void SpeakOnEnter(View previous, View next)
+        {
+            if (audio == null)
+            {
+                return;
+            }
+
+            if (next == View.Route)
+            {
+                bool ready = session.Route.Count == VoyageOrder.StopCount;
+                if (ready && !routeReadySpoken)
+                {
+                    routeReadySpoken = true;
+                    Say("voyage-route-ready");
+                }
+                else if (!ready)
+                {
+                    routeReadySpoken = false;
+                    if (previous != View.Route)
+                    {
+                        Say("voyage-route");
+                    }
+                }
+
+                return;
+            }
+
+            if (previous == next)
+            {
+                return;
+            }
+
+            switch (next)
+            {
+                case View.Stow:
+                    Say("voyage-load");
+                    break;
+                case View.Secure:
+                    Say("voyage-tie");
+                    break;
+                case View.MatchIntro:
+                    Say("voyage-match");
+                    break;
+                case View.Match:
+                    if (previous != View.MatchIntro)
+                    {
+                        Say("voyage-match");
+                    }
+
+                    break;
+                case View.Results:
+                    Say("voyage-results");
+                    break;
+                case View.Returning:
+                    Say("voyage-head-home");
+                    break;
+                default:
+                    audio.StopVoice();
+                    break;
+            }
+        }
+
+        private void Say(string cue) => audio?.PlayDialogue(cue);
 
         private void SetArt(string id) => stage.style.backgroundImage = new StyleBackground(Art(id));
 

@@ -261,6 +261,37 @@ namespace PhoenicianJourney.Trade
             return VoyageFailure.None;
         }
 
+        /// <summary>
+        /// Sends <paramref name="good"/> to <paramref name="port"/> even when another good is already
+        /// there. The displaced good takes this good's old port, or goes back to the tray when this
+        /// good had none. Returns the displaced good, if any.
+        /// </summary>
+        public VoyageFailure Reassign(VoyageGood good, VoyagePort port, out VoyageGood? displaced)
+        {
+            displaced = null;
+            var result = TryAssign(good, port);
+            if (result != VoyageFailure.PortTaken)
+            {
+                return result;
+            }
+
+            var holder = GoodAssignedTo(port).Value;
+            var previous = AssignmentOf(good);
+            assignments[good] = port;
+            if (previous != null)
+            {
+                assignments[holder] = previous.Value;
+            }
+            else
+            {
+                assignments.Remove(holder);
+            }
+
+            manifestVerified = false;
+            displaced = holder;
+            return VoyageFailure.None;
+        }
+
         public VoyageFailure Unassign(VoyageGood good)
         {
             if (!VoyageOrder.IsDefined(good)) return VoyageFailure.Unknown;
