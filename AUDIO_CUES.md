@@ -45,6 +45,54 @@ header when the returned size matches two channels. The classroom effects were
 first saved with a mono header; they are now 24 kHz stereo, which fixes the
 traffic loop playing as hiss.
 
+## Ending and shipwright dialogue (Harbor2D story)
+
+Seven lines from [`tools/audio/dialogue-cues.json`](tools/audio/dialogue-cues.json),
+generated on 19 December 2026 by Programmer B (alyaafifi) with
+`eleven_multilingual_v2` at 24 kHz mono, peaks normalized to 0.85. Files are in
+`unity/Assets/Resources/Audio/Dialogue/`.
+
+| Cue | Plays | Voice | Length |
+| --- | --- | --- | --- |
+| `homebound` | Ending frame 63 | Brian (narrator) | 2.1 s |
+| `storm-warning` | Ending frame 64, over the storm | Chris (harbor worker) | 0.7 s |
+| `teacher-wake` | Ending frame 69 | Alice (teacher) | 2.3 s |
+| `teacher-question` | Ending frame 70 | Alice | 3.3 s |
+| `student-answer` | Ending frame 71 | Will (student) | 3.3 s |
+| `teacher-reply` | Ending frame 72 | Alice | 0.9 s |
+| `shipwright-demo` | Carpentry step 6, Watch the shipwright | Callum (dockworker) | 4.0 s |
+
+The proposed student voice, Charlie, sounded too old in the test take, so the
+user chose Will, a younger premade voice. Liam is already the young harbor
+worker. All seven voices are premade.
+
+## Loading and voyage (Harbor2D story)
+
+Twelve lines from [`tools/audio/voyage-cues.json`](tools/audio/voyage-cues.json),
+generated on 19 December 2026 on Programmer B's free plan, same format, also in
+`Audio/Dialogue/`. `VoyageScreen` plays each foreman line once when its step
+opens. Redrawing a step stays quiet, sailing cuts the line, and closing the
+screen stops speech. A merchant speaks when the player opens their card on the
+map. The on-screen text stays, so a missing clip only loses the voice.
+
+| Cue | Plays | Voice | Length |
+| --- | --- | --- | --- |
+| `voyage-load` | Loading starts, after the briefing | Chris | 4.3 s |
+| `voyage-tie` | Tie-down starts | Chris | 3.8 s |
+| `voyage-match` | Map opens for matching | Chris | 3.7 s |
+| `voyage-route` | Route planning starts | Chris | 4.5 s |
+| `voyage-route-ready` | Fifth stop chosen | Chris | 2.1 s |
+| `voyage-results` | Results | Chris | 2.3 s |
+| `voyage-head-home` | Head home | Chris | 1.1 s |
+| `merchant-kition` | Kition merchant card | Matilda | 2.7 s |
+| `merchant-egypt` | Egypt merchant card | George | 2.6 s |
+| `merchant-carthage` | Carthage merchant card | Roger | 4.0 s |
+| `merchant-caere` | Caere merchant card | Sarah | 4.1 s |
+| `merchant-gadir` | Gadir merchant card | Lily | 4.1 s |
+
+The merchants' lines match their requests in `VoyageOrder.cs`. If a request
+changes, update the cue sheet and regenerate that line with `--only <id> --force`.
+
 ## Generate or regenerate
 
 1. One teammate with an ElevenLabs account creates an API key with Text to Speech, Sound Effects and Voices (read) permissions.
@@ -75,6 +123,8 @@ traffic loop playing as hiss.
 The ElevenLabs plan that generated the clips sets the terms of use. The free plan requires attribution and limits commercial use. Record the plan here when the clips are generated, and credit ElevenLabs in the game or presentation if the plan requires it.
 
 Harbor wave and bird effects generated with elevenlabs.io on the free plan for
-the non-commercial prototype. See [ElevenLabs billing and usage terms](https://elevenlabs.io/docs/overview/administration/billing).
+the non-commercial prototype. The seven ending and shipwright lines were also
+generated on Programmer B's free plan, so the credits or the presentation must
+credit ElevenLabs, for example "Voices generated with ElevenLabs (elevenlabs.io)". See [ElevenLabs billing and usage terms](https://elevenlabs.io/docs/overview/administration/billing).
 See [Apple’s macOS license agreements](https://www.apple.com/legal/sla/) for the
 terms on system voices used in local previews.

@@ -307,6 +307,7 @@ namespace PhoenicianJourney.UI
         {
             if (view == View.Explore)
             {
+                SayMerchant(port);
                 ShowMerchant(port, editable: false);
                 return;
             }
@@ -331,24 +332,34 @@ namespace PhoenicianJourney.UI
             ClearSelection();
             selectedPort = port;
             layer.Q($"port-{port}")?.AddToClassList("is-selected");
+            SayMerchant(port);
             ShowMerchant(port, editable: true);
             hint.text = $"Now choose a cargo for {VoyageOrder.Port(port).Name}.";
         }
 
+        // Each merchant speaks their request when the player opens their card.
+        private void SayMerchant(VoyagePort port) => Say($"merchant-{port.ToString().ToLowerInvariant()}");
+
         private void Assign(VoyageGood good, VoyagePort port)
         {
-            var result = session.TryAssign(good, port);
+            // Dropping a cargo on a port that already has one swaps them, so a wrong match can be
+            // fixed in one move even when every merchant has a cargo.
+            var result = session.Reassign(good, port, out var displaced);
             string message;
             switch (result)
             {
                 case VoyageFailure.None:
                     flaggedGoods.Remove(good);
                     message = $"{VoyageOrder.Good(good).Name} will go to {VoyageOrder.Port(port).Name}.";
-                    break;
-                case VoyageFailure.PortTaken:
-                    var holder = session.GoodAssignedTo(port);
-                    message = $"{VoyageOrder.Port(port).Name} already expects the {VoyageOrder.Good(holder.Value).Name.ToLowerInvariant()}. "
-                        + "Remove it from that merchant first, or choose another port.";
+                    if (displaced != null)
+                    {
+                        flaggedGoods.Remove(displaced.Value);
+                        var moved = session.AssignmentOf(displaced.Value);
+                        message += moved == null
+                            ? $" The {VoyageOrder.Good(displaced.Value).Name.ToLowerInvariant()} went back to the tray."
+                            : $" The {VoyageOrder.Good(displaced.Value).Name.ToLowerInvariant()} moved to {VoyageOrder.Port(moved.Value).Name}.";
+                    }
+
                     break;
                 default:
                     message = MatchPrompt;
@@ -429,7 +440,7 @@ namespace PhoenicianJourney.UI
 
                     Show(View.Match);
                     hint.text = (wrong.Count == 1 ? "One merchant has" : $"{wrong.Count} merchants have")
-                        + " the wrong cargo, marked in red. Reread their requests. The letter names the buyers for the cloth and the cedar. Your other matches are kept.";
+                        + " the wrong cargo, marked in red. Click a red port to hear its request again, then drag the right cargo onto it: the two cargoes swap. The letter names the buyers for the cloth and the cedar.";
                     return;
                 case VoyageFailure.Incomplete:
                     hint.text = "Give each of the five merchants a cargo before checking.";

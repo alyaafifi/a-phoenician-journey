@@ -1,0 +1,56 @@
+{
+  "outputDir": "unity/Assets/Resources/Audio/Dialogue",
+  "outputFormat": "pcm_24000",
+  "voices": {
+    "foreman": {
+      "voiceId": "iP95p4xoKVk53GoZ742B",
+      "note": "Chris (premade, charming and down-to-earth), the harbor worker who gives the player the job.",
+      "modelId": "eleven_multilingual_v2",
+      "settings": { "stability": 0.55, "similarity_boost": 0.72, "style": 0, "use_speaker_boost": true, "speed": 0.95 }
+    },
+    "merchant-kition": {
+      "voiceId": "XrExE9yKIg1WjnnlVkGX",
+      "note": "Matilda (premade, warm), the cloth merchant at Kition.",
+      "modelId": "eleven_multilingual_v2",
+      "settings": { "stability": 0.55, "similarity_boost": 0.72, "style": 0, "use_speaker_boost": true, "speed": 1 }
+    },
+    "merchant-egypt": {
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "note": "George (premade, warm and mature), the shipbuilders' buyer in Egypt.",
+      "modelId": "eleven_multilingual_v2",
+      "settings": { "stability": 0.58, "similarity_boost": 0.72, "style": 0, "use_speaker_boost": true, "speed": 0.95 }
+    },
+    "merchant-carthage": {
+      "voiceId": "CwhRBWXzGAHq8TQ4Fs17",
+      "note": "Roger (premade, easy-going), the feast host at Carthage.",
+      "modelId": "eleven_multilingual_v2",
+      "settings": { "stability": 0.5, "similarity_boost": 0.72, "style": 0, "use_speaker_boost": true, "speed": 1 }
+    },
+    "merchant-caere": {
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "note": "Sarah (premade, soft and clear), the lamp-oil buyer at Caere.",
+      "modelId": "eleven_multilingual_v2",
+      "settings": { "stability": 0.55, "similarity_boost": 0.72, "style": 0, "use_speaker_boost": true, "speed": 1 }
+    },
+    "merchant-gadir": {
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "note": "Lily (premade, warm), the jeweller at Gadir.",
+      "modelId": "eleven_multilingual_v2",
+      "settings": { "stability": 0.55, "similarity_boost": 0.72, "style": 0, "use_speaker_boost": true, "speed": 1 }
+    }
+  },
+  "cues": [
+    { "id": "voyage-load", "type": "speech", "voice": "foreman", "text": "Load the cargo where the letter and the crew say. Drag each piece onto the ship.", "normalizePeak": 0.85 },
+    { "id": "voyage-tie", "type": "speech", "voice": "foreman", "text": "Now tie everything down. Pick a ring, then the ring on the other side.", "normalizePeak": 0.85 },
+    { "id": "voyage-match", "type": "speech", "voice": "foreman", "text": "Five merchants are waiting. Give each one the cargo they asked for.", "normalizePeak": 0.85 },
+    { "id": "voyage-route", "type": "speech", "voice": "foreman", "text": "Now plan the voyage. Click the ports in the order we should sail, starting from Byblos.", "normalizePeak": 0.85 },
+    { "id": "voyage-route-ready", "type": "speech", "voice": "foreman", "text": "Good route. Set sail when you're ready.", "normalizePeak": 0.85 },
+    { "id": "voyage-results", "type": "speech", "voice": "foreman", "text": "Every cargo delivered. Well done, sailor.", "normalizePeak": 0.85 },
+    { "id": "voyage-head-home", "type": "speech", "voice": "foreman", "text": "Time to head home.", "normalizePeak": 0.85 },
+    { "id": "merchant-kition", "type": "speech", "voice": "merchant-kition", "text": "My customers want the rich purple your dyers make.", "normalizePeak": 0.85 },
+    { "id": "merchant-egypt", "type": "speech", "voice": "merchant-egypt", "text": "Our shipbuilders need long, strong boards.", "normalizePeak": 0.85 },
+    { "id": "merchant-carthage", "type": "speech", "voice": "merchant-carthage", "text": "We have cups for the feast. Bring what the vintners pressed from grapes.", "normalizePeak": 0.85 },
+    { "id": "merchant-caere", "type": "speech", "voice": "merchant-caere", "text": "The lamps are running low. Send us the pressings of the olive harvest.", "normalizePeak": 0.85 },
+    { "id": "merchant-gadir", "type": "speech", "voice": "merchant-gadir", "text": "Our jewellers want tiny coloured pieces they can thread onto necklaces.", "normalizePeak": 0.85 }
+  ]
+}

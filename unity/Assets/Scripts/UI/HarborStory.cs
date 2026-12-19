@@ -60,7 +60,7 @@ namespace PhoenicianJourney.UI
             carpentry = new CarpentryScreen(frame, storyAudio);
             // One voyage per story run: progress survives closing the ship screen, and a new run starts fresh.
             voyageSession = new VoyageSession();
-            voyage = new VoyageScreen(frame, voyageSession, () => trade.MarkShipmentSent(), BeginEnding);
+            voyage = new VoyageScreen(frame, voyageSession, () => trade.MarkShipmentSent(), BeginEnding, storyAudio);
             ShowTitle();
         }
 
