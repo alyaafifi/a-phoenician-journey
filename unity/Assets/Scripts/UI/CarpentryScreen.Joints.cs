@@ -235,7 +235,7 @@ namespace PhoenicianJourney.UI
 
         // Each tenon needs a socket three units wide and three units deep.
         private const int Size = 3;
-        private static float Center(int j) => j == 0 ? 29 : 71;
+        internal static float Center(int j) => j == 0 ? 29 : 71;
         private static float Width(int units) => units * 3;
         private static float Depth(int units) => units * 5;
 
@@ -371,7 +371,7 @@ namespace PhoenicianJourney.UI
             Piece("seam", 0, 42.7f, 100, .6f).style.backgroundColor = new Color(.2f,.05f,.02f);
             for (int j = 0; j < 2; j++)
                 Piece("shadow-" + j, Center(j) - 4.5f, 28, 9, 30, "tenon").style.opacity = .45f;
-            Targets(29, 35.5f, 29, 50.5f, 71, 35.5f, 71, 50.5f);
+            Targets(Center(0), 35.5f, Center(0), 50.5f, Center(1), 35.5f, Center(1), 50.5f);
             if (stage == Step.Drill) PrepareDrill();
             else
             {

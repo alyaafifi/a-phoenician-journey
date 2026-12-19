@@ -31,6 +31,42 @@
 
 ## Entries
 
+### Animate Byblos harbor and match the missing hull plank to the carpentry repair
+
+- **Status** Ready for this commit. The user authorized committing Sprint 6.1 and merging it into main for publication.
+- **Recorded at** 2026-12-19T20:30:25+02:00
+- **Work by** Codex at the user's request. Git author and committer are anthonymerhy. Git author date is 2026-12-19T20:30:25+02:00.
+- **Scope** HarborBreeze.shader, HarborMotion, HullDamage and their Unity metadata, HarborStory, CarpentryScreen and its Joints partial, CarpentryTests, EndingTests and this handoff. The three work notes below document development in reverse order. The square-ended upper opening and opaque bottom card supersede the earlier splintered gap and top card.
+- **Purpose** Keep the original harbor illustrations and hover feedback while adding ambient motion and showing the actual repair from the harbor through measurement. The fourth peg restores the intact ship in the harbor and ship detail.
+- **Verification** The final seven targeted Play Mode tests passed on macOS and the standalone build succeeded. Earlier test runs and visual checks are detailed below. Windows remains untested. Recheck the shader masks and plank alignment if the illustrations change. Builds, recordings, output and recovery files stay local.
+
+### Align the missing plank with the carpentry repair
+
+- **Status** Sprint 6.1 development note. See the final entry above.
+- **Recorded at** 2026-12-19T20:29:02+02:00
+- **Work by** Codex at the user's request. The user selected the square-ended opening with ribs and two sockets across all views.
+- **Changes** HullDamage projects one upper plank opening above the decorative band in the harbor, ship hover and detail. CarpentryScreen uses it between the measuring marks beneath the hands and cord. The sockets share the joint centers used to fit and drill the replacement in CarpentryScreen.Joints. HarborStory restores the lower ship dialogue position and uses an opaque card to cover the embedded caption. The original paintings are unchanged.
+- **Checks** Seven selected Unity Play Mode tests passed, including CarpentryTests coverage of measuring through the overlay and moving on to timber selection. Inspected the harbor, hover, detail and measurement renders. The updated Mac preview is in unity/Builds/Sprint6.1-Plank. Windows not tested.
+
+### Show the missing cedar plank until the hull repair is complete
+
+- **Status** Sprint 6.1 development note. See the final entry above.
+- **Recorded at** 2026-12-19T20:23:17+02:00
+- **Work by** Codex at the user's request. The user selected one missing plank with exposed ribs and splintered ends.
+- **Changes** HullDamage.cs and metadata add a non-interactive Painter2D layer. HarborMotion adjusts the seam for ship hover. HarborStory puts the ship card above the damaged hull and uses the original intact views once CarpentryScreen.Repaired is true after the fourth peg. A new story resets the workshop. No original images modified.
+- **Checks** Nine EndingTests and CarpentryTests passed in Unity Play Mode, including a new test simulating repair by setting the workshop score. Inspected isolated renders of the harbor, hover and ship detail. Mac build succeeded in unity/Builds/Sprint6.1-Repair. Windows untested.
+- **Follow-up** The original ship close-up has a baked-in AI GENERATED ZOOM IN caption near the bottom, now visible with the panel above. A clean source image would help. Keep the three seam placements aligned if the artwork changes.
+
+### Animate the Harbor2D workshop selection screen (Sprint 6.1)
+
+- **Status** Sprint 6.1 development note. See the final entry above.
+- **Recorded at** 2026-12-19T20:16:08+02:00
+- **Work by** Codex at the user's request. The user chose natural movement on the original illustrations and occasional distant birds.
+- **Changes** HarborStory routes the idle and three highlighted paintings through HarborMotion. The non-interactive UI Toolkit layer reuses a 1366 × 768 render texture, schedules updates about every 33 ms while attached, skips disabled controls and falls back to still artwork without shader support. HarborBreeze.shader animates sea reflections, clouds, awning, foliage, sail and hanging cloth and draws three gulls on a 22-second cycle. Includes Unity metadata. No paintings, hotspot bounds or other scenes changed.
+- **Tradeoffs** Masks follow this particular composition, including the enlarged ship. Recheck the masks if the designer changes the layout. The hull rests on supports.
+- **Verification** Isolated Unity 6000.6.8f1 Mac run passed all 19 selected Play Mode tests across EndingTests, CarpentryTests, VoyageScreenTests, LetterHighlightTests and StoryAudioTests. New EndingTests coverage samples the moving sea, sail and cloth, checks the stationary hull, switches all highlights and leaves and reopens the harbor. Inspected the rendered surface. Standalone Mac build succeeded in unity/Builds/Sprint6.1 (ignored).
+- **Follow-up** Review motion in the standalone player via Skip to harbor and test Windows.
+
 ### Complete the Harbor2D finale, add translation skip and prepare ElevenLabs dialogue
 
 - **Status** Ready for this commit on main. The user authorized committing and pushing the pre-animation work.

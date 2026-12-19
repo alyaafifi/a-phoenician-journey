@@ -18,6 +18,7 @@ namespace PhoenicianJourney.UI
 
         private VisualElement frame;
         private VisualElement controls;
+        private HarborMotion harborMotion;
         private DyeScreen dye;
         private VoyageScreen voyage;
         private VoyageSession voyageSession;
@@ -42,6 +43,7 @@ namespace PhoenicianJourney.UI
 
             frame = new VisualElement { name = "story-frame" };
             frame.AddToClassList("story-frame");
+            harborMotion = new HarborMotion();
             controls = new VisualElement { name = "story-controls" };
             controls.AddToClassList("story-controls");
             root.Add(frame);
@@ -69,6 +71,7 @@ namespace PhoenicianJourney.UI
             transition = null;
             ReleaseBlurredFrame();
             storyAudio?.StopAll();
+            harborMotion?.Dispose();
             GetComponent<UIDocument>().rootVisualElement?.UnregisterCallback<GeometryChangedEvent>(FitFrame);
         }
 
@@ -265,6 +268,7 @@ namespace PhoenicianJourney.UI
             storyAudio.StartHarborAmbience();
             storyAudio.StopVoice();
             SetFrame("harbor");
+            harborMotion.Show(controls, carpentry.Repaired);
             bool cloth = trade.DyeTaskComplete;
             bool cedar = carpentry.Repaired;
             var banner = new Label(trade.ShipmentSent ? "The ship has sailed"
@@ -328,8 +332,11 @@ namespace PhoenicianJourney.UI
         private void ShowChoices(string art, string speaker, string line, List<(string Text, Action Run, string Name)> choices)
         {
             SetFrame(art);
+            if (art == "ship" && !carpentry.Repaired)
+                controls.Add(new HullDamage(HullDamage.View.Detail));
             var card = new VisualElement();
             card.AddToClassList("story-card");
+            if (art == "ship") card.style.backgroundColor = (Color)new Color32(32, 20, 27, 255);
             var heading = new Label(speaker);
             heading.AddToClassList("story-speaker");
             card.Add(heading);
@@ -446,12 +453,12 @@ namespace PhoenicianJourney.UI
             button.RegisterCallback<PointerEnterEvent>(_ =>
             {
                 if (controls.enabledInHierarchy)
-                    frame.style.backgroundImage = Artwork(highlight);
+                    harborMotion.SetPainting(highlight);
             });
             button.RegisterCallback<PointerLeaveEvent>(_ =>
             {
                 if (button.panel != null && controls.enabledInHierarchy)
-                    frame.style.backgroundImage = Artwork("harbor");
+                    harborMotion.SetPainting("harbor");
             });
             controls.Add(button);
         }

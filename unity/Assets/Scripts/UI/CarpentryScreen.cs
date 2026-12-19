@@ -10,7 +10,7 @@ namespace PhoenicianJourney.UI
         private enum Step { Call, Greeting, Measure, Select, Saw, Ready, Marking, Marked, Lift, Insert, Bench, Demo, Carve, Fit, Drill, Peg, Hammer, Inspect, Praise, Complete }
 
         // Coordinates in the designer's 1366 x 768 frame, expressed as percentages.
-        private const float Start = 32, End = 58, Span = End - Start;
+        internal const float Start = 32, End = 58, Span = End - Start;
         private const float Stroke = 7;
         private const int StrokesPerCut = 6;
         private readonly VisualElement screen = new VisualElement { name = "carpentry" };
@@ -131,7 +131,8 @@ namespace PhoenicianJourney.UI
                     break;
                 case Step.Greeting:
                     Paint(Step.Measure, "hull", "1 / 8   Measure the hull",
-                        "Drag the right hand along the cord to the far chalk mark. Release there to keep the length.");
+                        "Measure the missing plank. Drag the right hand to the far chalk mark and release.");
+                    work.Add(new HullDamage(HullDamage.View.Measure));
                     Mark(Start, 45, 13);
                     Mark(End, 40, 13);
                     Piece("left", Start - 9, 47, 10, 15.4f, "left");

@@ -17,6 +17,90 @@ namespace PhoenicianJourney.Tests
         private HarborStory story;
         private VisualElement root;
         private Scene scene;
+
+        [UnityTest]
+        public IEnumerator MissingPlankFollowsRepairAcrossBothViews()
+        {
+            Click("story-back");
+            yield return null;
+            Assert.AreEqual(PickingMode.Ignore, root.Q("broken-plank").pickingMode);
+            Click("ship");
+            Assert.IsNotNull(root.Q("broken-plank"));
+            var workshop = typeof(HarborStory).GetField("carpentry",
+                BindingFlags.Instance | BindingFlags.NonPublic).GetValue(story);
+            workshop.GetType().GetProperty("BestStars").SetValue(workshop, 1);
+            Click("story-back");
+            Assert.IsNull(root.Q("broken-plank"));
+            Click("ship");
+            Assert.IsNull(root.Q("broken-plank"));
+            Assert.IsNotNull(root.Q("ship-dyer"));
+        }
+
+        [UnityTest]
+        public IEnumerator HarborMovesBehindHotspotsAndStopsOnShipScreen()
+        {
+            Click("story-back");
+            yield return null;
+            var layer = root.Q("harbor-motion");
+            yield return null;
+            Assert.AreEqual(PickingMode.Ignore, layer.pickingMode);
+            var surface = layer.style.backgroundImage.value.renderTexture;
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+            {
+                Assert.IsNotNull(layer.style.backgroundImage.value.texture);
+                yield break;
+            }
+            Assert.IsTrue(surface.IsCreated());
+            var sample = new Texture2D(1366, 768, TextureFormat.RGB24, false);
+            Color32[] Read()
+            {
+                var previous = RenderTexture.active;
+                RenderTexture.active = surface;
+                sample.ReadPixels(new Rect(0, 0, 1366, 768), 0, 0);
+                RenderTexture.active = previous;
+                return sample.GetPixels32();
+            }
+            try
+            {
+                var before = Read();
+                yield return new WaitForSecondsRealtime(.55f);
+                var after = Read();
+                int Changes(int left, int top, int width, int height)
+                {
+                    int changed = 0;
+                    for (int y = top; y < top + height; y++)
+                        for (int x = left; x < left + width; x++)
+                        {
+                            int i = (767 - y) * 1366 + x;
+                            if (before[i].r != after[i].r || before[i].g != after[i].g || before[i].b != after[i].b) changed++;
+                        }
+                    return changed;
+                }
+                Assert.Greater(Changes(390, 460, 75, 40), 100, "Sea");
+                Assert.Greater(Changes(635, 330, 125, 65), 100, "Sail");
+                Assert.Greater(Changes(1200, 360, 65, 50), 100, "Cloth");
+                Assert.AreEqual(0, Changes(630, 465, 150, 50), "Hull");
+                foreach (string id in new[] { "dye", "cedar", "ship" })
+                {
+                    var button = root.Q<Button>(id);
+                    using var enter = PointerEnterEvent.GetPooled();
+                    enter.target = button;
+                    button.SendEvent(enter);
+                    before = after;
+                    after = Read();
+                    Assert.Greater(Changes(0, 320, 1366, 300), 500, id);
+                }
+            }
+            finally
+            {
+                Object.Destroy(sample);
+            }
+            Click("ship");
+            Assert.IsNull(root.Q("harbor-motion"));
+            Click("story-back");
+            Assert.AreSame(layer, root.Q("harbor-motion"));
+        }
+
         private VoyageSession Session => (VoyageSession)typeof(HarborStory)
             .GetField("voyageSession", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(story);
 

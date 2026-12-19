@@ -99,11 +99,13 @@ namespace PhoenicianJourney.Tests
             Click(Next);
             Click(Next);
             yield return null;
+            Assert.AreEqual(PickingMode.Ignore, work.Q("broken-plank").pickingMode);
             Drag("right", .02f);
             yield return null;
             Assert.IsNotNull(work.Q("right"));
             Drag("right", .15f);
             yield return null;
+            Assert.IsNull(work.Q("broken-plank"));
             Assert.IsNotNull(work.Q("selection"));
             Assert.IsFalse(Next.enabledSelf);
             Drag("selection", .4f);
