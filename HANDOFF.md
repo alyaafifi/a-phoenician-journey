@@ -31,6 +31,30 @@
 
 ## Entries
 
+### Slow the homeward finale and show finished cedar joints after carpentry
+
+- **Status** Ready for this commit on main. The user authorized the handoff, commit and push before work on the cinematic ending.
+- **Recorded at** 2026-12-20T21:09:25+02:00
+- **Work by** Codex at the user's request. Git author and committer are anthonymerhy. Git author date is 2026-12-20T21:09:25+02:00.
+- **Scope** The two development notes below cover HarborStory.Ending.cs, CarpentryScreen.Joints.cs and CarpentryTests.cs. They explain the pacing and artwork decisions. The combined version retains the voice, effects and cursor changes from c038c05.
+- **Checks** Unity Play Mode ran both EndingTests and CarpentryTests on the combined main checkout on macOS. All tests passed. Windows remains untested. Local builds and recovery files stay outside Git.
+
+### Show the finished cedar joints in both shipwright result frames
+
+- **Status** Included in the commit above.
+- **Recorded at** 2026-12-20T18:52:15+02:00
+- **Work by** Codex at the user's request. The user chose matching cedar and four visible wooden peg ends.
+- **Changes** CarpentryScreen.Joints.cs draws a non-interactive Painter2D overlay on inspect and approval after hammering. It closes both painted slots and places a pair of flush pegs across each seam. The workbench clears it on replay or exit. The paintings, scoring, and repair state are unchanged. Recheck the coordinates if either illustration changes.
+- **Verification** Inspected both Unity renders at 1366 × 768. All five CarpentryTests passed, including checks for the overlay on each result frame and cleanup on replay. Mac build and preview images in unity/Builds/FinishedHull include the slower ending. Windows untested.
+
+### Slow the homeward storm and classroom ending
+
+- **Status** Included in the commit above.
+- **Recorded at** 2026-12-20T18:36:49+02:00
+- **Work by** Codex at the user's request for slower ending frames. Codex selected a 27-second sequence.
+- **Changes** HarborStory.Ending.cs holds pages 63–74 longer, with at least half a second after each spoken line. The 3.48-second squall starts at the warning on page 64, 3.5 seconds before the desk impact. Voice playback speed, captions, Skip and end actions are unchanged.
+- **Checks** Both ending Play Mode tests passed in an isolated Unity copy. Temporary timing instrumentation measured 27.19 seconds from page 63 to 75. The Mac build succeeded in unity/Builds/SlowerEnding. Windows untested.
+
 ### Voice the shipwright and loading briefing, add action sounds, and use the gold arrow cursor
 
 - **Status** Ready for this commit. The user tried the build and authorized commit and push.

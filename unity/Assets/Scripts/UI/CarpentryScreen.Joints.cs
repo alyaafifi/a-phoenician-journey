@@ -42,6 +42,7 @@ namespace PhoenicianJourney.UI
                     break;
                 case Step.Inspect:
                     Paint(Step.Praise, "inspect", "Shipwright", "Let me see that seam. No daylight between the planks, and each peg passes through a tenon.", "See the result");
+                    ShowFinishedJoints(approval: false);
                     break;
                 case Step.Praise:
                     Result();
@@ -435,10 +436,79 @@ namespace PhoenicianJourney.UI
 
         private int Score => 1 + (corrected[0] ? 0 : 1) + (corrected[1] ? 0 : 1);
 
+        // The two result paintings still depict open mortises. Continue the cedar
+        // grain over each opening and seat one peg on either side of the seam.
+        private void ShowFinishedJoints(bool approval)
+        {
+            var finish = Piece("finished-joints", 0, 0, 100, 100);
+            finish.generateVisualContent += context =>
+            {
+                var pen = context.painter2D;
+                float scale = finish.contentRect.width / 1366f;
+                float height = finish.contentRect.height / 768f;
+
+                void Joint(float x, float y, float slope, float depth, Color wood)
+                {
+                    Vector2 At(float u, float v) => new Vector2(
+                        (x + u + .09f * v) * scale, (y + v - u * slope) * height);
+
+                    void Patch(Color color, params Vector2[] points)
+                    {
+                        pen.fillColor = color;
+                        pen.BeginPath();
+                        pen.MoveTo(points[0]);
+                        for (int i = 1; i < points.Length; i++) pen.LineTo(points[i]);
+                        pen.ClosePath();
+                        pen.Fill();
+                    }
+
+                    void Disk(Vector2 p, float radius, Color color)
+                    {
+                        pen.fillColor = color;
+                        pen.BeginPath();
+                        pen.Arc(p, radius * scale, Angle.Degrees(0), Angle.Degrees(360));
+                        pen.Fill();
+                    }
+
+                    Patch(wood, At(-18,-depth), At(16,-depth-1), At(17,1), At(-17,1));
+                    Patch(new Color32(126,44,21,37), At(-18,-depth), At(18,-depth-1),
+                        At(17,-42), At(4,-39), At(8,-43), At(-16,-37));
+                    Patch(new Color32(255,157,65,56), At(-36,-37), At(-8,-41),
+                        At(-14,-38), At(23,-40), At(9,-36));
+                    Patch(new Color32(145,49,25,41), At(-29,-51), At(9,-55),
+                        At(35,-53), At(-5,-51), At(-2,-49));
+                    Patch(new Color32(113,39,30,104), At(-20,-depth), At(21,-depth),
+                        At(14,-depth+2), At(-17,-depth+2));
+                    Patch(new Color32(255,167,87,88), At(-29,-26), At(-5,-29),
+                        At(24,-28), At(8,-25), At(12,-24));
+                    Patch(new Color32(133,48,23,70), At(-17,-11), At(3,-15),
+                        At(32,-16), At(6,-12));
+                    Patch(new Color32(255,153,73,190), At(-19,-4), At(21,-6),
+                        At(18,0), At(-19,1));
+
+                    void Peg(float v)
+                    {
+                        Disk(At(0,v), 7, new Color32(99,40,31,255));
+                        Disk(At(0,v+.7f), 5.8f, new Color32(255,177,94,255));
+                        Disk(At(.7f,v+1.4f), 5, new Color32(193,92,47,255));
+                        Patch(new Color32(247,147,74,255), At(-4,v+2), At(3,v), At(1,v+2));
+                    }
+                    Peg(-18);
+                    Peg(27);
+                }
+
+                // The thumbs-up shot is slightly lower and brighter than inspection.
+                float shift = approval ? 4 : 0;
+                Joint(967, 336 + shift, .22f, 64, new Color32(237, 110, 47, 255));
+                Joint(1163, 299 + shift, .19f, 73, new Color32(221, 88, 37, 255));
+            };
+        }
+
         private void Result()
         {
             Paint(Step.Complete, "approval", "Shipwright",
                 $"A tight seam and four solid pegs! One star for finishing, plus one per joint fitted without corrections. Best this visit — {BestStars}/3.", "Practice again");
+            ShowFinishedJoints(approval: true);
             stars.Clear();
             for (int i = 0; i < 3; i++)
             {

@@ -273,12 +273,15 @@ namespace PhoenicianJourney.Tests
             Assert.IsNull(work.Q("shadow-0"));
             Assert.AreEqual(4, work.Query(className: "flush").ToList().Count);
             Click(Next);
+            Assert.AreEqual(PickingMode.Ignore, work.Q("finished-joints").pickingMode);
             Click(Next);
+            Assert.AreEqual(PickingMode.Ignore, work.Q("finished-joints").pickingMode);
             yield return null;
             Assert.AreEqual(expected, game.BestStars);
             Assert.AreEqual(expected, root.Query(className: "is-earned").ToList().Count);
             Click(Next);
             Assert.AreEqual("Come closer", Next.text);
+            Assert.IsNull(work.Q("finished-joints"));
             Click(root.Q<Button>("carpentry-exit"));
             Assert.AreEqual(DisplayStyle.None, root.Q("carpentry").style.display.value);
         }

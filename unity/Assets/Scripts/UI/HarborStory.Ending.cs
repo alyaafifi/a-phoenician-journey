@@ -10,18 +10,18 @@ namespace PhoenicianJourney.UI
         // landing share one beat, then the clock brings the student back to class.
         private static readonly (int Page, float Seconds, string Caption, string Cue)[] EndingFrames =
         {
-            (63, 1.65f, "On the way home to Byblos…", "homebound"),
-            (64, .83f, "Hold on!", "storm-warning"),
-            (65, .44f, null, null),
-            (66, .58f, null, null),
-            (67, .24f, null, null),
-            (68, .42f, null, null),
-            (69, 2.65f, "Teacher: Good morning, sailor. Enjoy your trip?", "teacher-wake"),
-            (70, 3.15f, "Teacher: Perhaps you can tell us where the purple cloth went.", "teacher-question"),
-            (71, 2.9f, "You: Kition, on Cyprus. And the cedar went to Egypt.", "student-answer"),
-            (72, 1.8f, "Teacher: Exactly.", "teacher-reply"),
-            (73, .87f, null, null),
-            (74, .65f, null, null)
+            (63, 3.3f, "On the way home to Byblos…", "homebound"),
+            (64, 1.5f, "Hold on!", "storm-warning"),
+            (65, 0.95f, null, null),
+            (66, 1.05f, null, null),
+            (67, 0.55f, null, null),
+            (68, 1.1f, null, null),
+            (69, 3.75f, "Teacher: Good morning, sailor. Enjoy your trip?", "teacher-wake"),
+            (70, 4.6f, "Teacher: Perhaps you can tell us where the purple cloth went.", "teacher-question"),
+            (71, 4.6f, "You: Kition, on Cyprus. And the cedar went to Egypt.", "student-answer"),
+            (72, 2.4f, "Teacher: Exactly.", "teacher-reply"),
+            (73, 1.8f, null, null),
+            (74, 1.4f, null, null)
         };
 
         private void BeginEnding()
@@ -54,13 +54,13 @@ namespace PhoenicianJourney.UI
                 caption.style.display = beat.Caption == null ? DisplayStyle.None : DisplayStyle.Flex;
                 switch (beat.Page)
                 {
-                    case 63: storyAudio.PlayEndingEffect("squall"); break;
+                    case 64: storyAudio.PlayEndingEffect("squall"); break;
                     case 67: storyAudio.PlayEndingEffect("desk"); break;
                     case 69: storyAudio.StartClassroomAmbience(); break;
                     case 74: storyAudio.StopAll(); break;
                 }
                 float spoken = beat.Cue == null ? 0f : storyAudio.PlayDialogue(beat.Cue);
-                yield return new WaitForSecondsRealtime(Mathf.Max(beat.Seconds, spoken + .15f));
+                yield return new WaitForSecondsRealtime(Mathf.Max(beat.Seconds, spoken + .5f));
             }
             transition = null;
             ShowEndCard();
