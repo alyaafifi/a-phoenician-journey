@@ -70,13 +70,14 @@ namespace PhoenicianJourney.UI
         {
             exit = onExit;
             screen.style.display = DisplayStyle.Flex;
+            spoken.Clear();
             Paint(Step.Call, "call", "Shipwright", "You there! Lend me a hand with this hull, will you?", "Come closer");
         }
 
         private void Close()
         {
             demo?.Pause();
-            if (step == Step.Demo) audio?.StopVoice();
+            audio?.StopVoice();
             DisposeDrill();
             Release(pointer);
             screen.style.display = DisplayStyle.None;
@@ -98,7 +99,21 @@ namespace PhoenicianJourney.UI
             next.SetEnabled(true);
             next.style.display = action == null ? DisplayStyle.None : DisplayStyle.Flex;
             if (action != null) next.Focus();
+            Speak(stage);
         }
+
+        // The shipwright speaks each step's line once per visit. The demonstration has its own
+        // timed line, and returning to a step (after a failed fit, say) stays quiet.
+        private readonly System.Collections.Generic.HashSet<Step> spoken = new System.Collections.Generic.HashSet<Step>();
+
+        private void Speak(Step stage)
+        {
+            if (audio == null || stage == Step.Demo || stage == Step.Bench || stage == Step.Inspect || !spoken.Add(stage))
+                return;
+            audio.PlayDialogue("carpentry-" + stage.ToString().ToLowerInvariant());
+        }
+
+        private void Sound(string cue) => audio?.PlayEffect(cue);
 
         private static Texture2D Art(string id) => Resources.Load<Texture2D>("Harbor2D/Carpentry/" + id);
         private static Length P(float value) => Length.Percent(value);
@@ -272,6 +287,7 @@ namespace PhoenicianJourney.UI
                     direction = sign;
                     anchor = top;
                     strokes++;
+                    Sound("saw-stroke");
                     Progress();
                     if (strokes < StrokesPerCut) return;
                     Release(e.pointerId);
@@ -291,7 +307,11 @@ namespace PhoenicianJourney.UI
                 return;
             }
             if (step != Step.Measure) return;
-            if (end == End) ChooseTimber();
+            if (end == End)
+            {
+                Sound("cord-pull");
+                ChooseTimber();
+            }
             else hint.text = end < End ? "A little short. Drag the right hand to the second mark."
                 : "Too far. Pull the right hand back to the second mark.";
         }

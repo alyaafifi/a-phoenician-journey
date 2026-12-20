@@ -469,24 +469,13 @@
     background-position: center;
 }
 
-.story-action-icon, .story-pointer {
+.story-action-icon {
     width: 32px;
     height: 32px;
     margin-right: 8px;
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-}
-
-.story-pointer {
-    display: none;
-    position: absolute;
-    top: 4px;
-    right: 4px;
-}
-
-.story-hotspot:hover > .story-pointer, .story-hotspot:focus > .story-pointer {
-    display: flex;
 }
 
 .letter-game {

@@ -77,6 +77,9 @@ map. The on-screen text stays, so a missing clip only loses the voice.
 
 | Cue | Plays | Voice | Length |
 | --- | --- | --- | --- |
+| `voyage-briefing-1` | Loading briefing frame 1 | Chris | 2.7 s |
+| `voyage-briefing-2` | Loading briefing frame 2 | Chris | 3.6 s |
+| `voyage-briefing-3` | Loading briefing frame 3 | Chris | 3.8 s |
 | `voyage-load` | Loading starts, after the briefing | Chris | 4.3 s |
 | `voyage-tie` | Tie-down starts | Chris | 3.8 s |
 | `voyage-match` | Map opens for matching | Chris | 3.7 s |
@@ -92,6 +95,56 @@ map. The on-screen text stays, so a missing clip only loses the voice.
 
 The merchants' lines match their requests in `VoyageOrder.cs`. If a request
 changes, update the cue sheet and regenerate that line with `--only <id> --force`.
+
+## Carpentry voice and action sounds (Harbor2D story)
+
+`tools/audio/carpentry-cues.json` voices the shipwright (Callum, the same voice
+and settings as `shipwright-demo`) into `Resources/Audio/Dialogue`. `CarpentryScreen`
+plays each step's line once per visit when the step opens. The chisel
+demonstration keeps its own timed line, and returning to a step after a failed
+fit stays quiet.
+
+| Cue | Step | Length |
+|---|---|---|
+| `carpentry-call` | Shipwright calls you over | 3.3 s |
+| `carpentry-greeting` | Asks you to measure | 7.1 s |
+| `carpentry-measure` | 1 Measure the hull | 2.6 s |
+| `carpentry-select` | 2 Choose sound cedar | 4.2 s |
+| `carpentry-saw` | 3 Saw the plank | 3.5 s |
+| `carpentry-ready` | Two clean cuts | 6.2 s |
+| `carpentry-marking` | 4 Transfer the marks | 2.9 s |
+| `carpentry-marked` | Marks line up | 5.3 s |
+| `carpentry-lift` | Mortises and tenons explained | 6.6 s |
+| `carpentry-insert` | 5 Seat the tenons | 3.3 s |
+| `carpentry-carve` | 6 Carve the mortises | 3.7 s |
+| `carpentry-fit` | 6 Test the fit | 3.3 s |
+| `carpentry-drill` | 7 Drill the joints | 4.2 s |
+| `carpentry-peg` | 8 Seat the pegs | 2.0 s |
+| `carpentry-hammer` | 8 Lock the joints | 2.4 s |
+| `carpentry-praise` | Shipwright inspects the seam | 5.9 s |
+| `carpentry-complete` | Result | 2.7 s |
+
+`tools/audio/effects-cues.json` makes short action sounds into
+`Resources/Audio/Effects`. `StoryAudio.PlayEffect` plays them as one-shots on the
+effects channel, so they overlap like real strokes and never cut the voice.
+
+| Cue | Plays when | Length |
+|---|---|---|
+| `cord-pull` | The measuring cord reaches the far mark | 1.0 s |
+| `saw-stroke` | Each saw stroke | 0.8 s |
+| `awl-scratch` | Each mark scratched | 1.4 s |
+| `tenon-knock` | Each tenon seated | 0.8 s |
+| `chisel-strike` | Each Widen or Deepen strike, and the demo's first blow | 0.8 s |
+| `plank-fit` / `plank-gap` | Test fit succeeds / shows a gap | 1.0 s |
+| `peg-insert` | Each peg pushed in | 0.6 s |
+| `mallet-peg` | Each peg driven flush | 0.6 s |
+| `cargo-thud` / `cargo-knock` | Cargo stowed in the right / wrong place | 0.8 / 1.4 s |
+| `rope-tie` | A load tied down | 1.2 s |
+| `coins` | A cargo matched to a merchant | 0.8 s |
+| `sail-waves` | Set sail | 3.0 s |
+| `harbor-bell` | The ship reaches each port | 3.0 s |
+
+The bow drill keeps Programmer A's synthesized scrape from `CarpentryScreen.Drill.cs`.
 
 ## Generate or regenerate
 

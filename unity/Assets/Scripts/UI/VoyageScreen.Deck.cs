@@ -245,6 +245,7 @@ namespace PhoenicianJourney.UI
         {
             var result = session.TryPlace(piece, slot);
             var info = VoyageOrder.Good(VoyageOrder.GoodOf(piece));
+            Sound(result == VoyageFailure.None ? "cargo-thud" : "cargo-knock");
             switch (result)
             {
                 case VoyageFailure.None:
@@ -451,7 +452,13 @@ namespace PhoenicianJourney.UI
 
         private void TryTie(LashingRing start, LashingRing end)
         {
-            switch (session.TrySecure(start, end))
+            var tied = session.TrySecure(start, end);
+            if (tied == VoyageFailure.None)
+            {
+                Sound("rope-tie");
+            }
+
+            switch (tied)
             {
                 case VoyageFailure.None:
                     if (session.Phase == VoyagePhase.Match)

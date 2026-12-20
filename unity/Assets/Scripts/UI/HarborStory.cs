@@ -48,6 +48,7 @@ namespace PhoenicianJourney.UI
             controls.AddToClassList("story-controls");
             root.Add(frame);
             root.RegisterCallback<GeometryChangedEvent>(FitFrame);
+            UseStoryCursor();
             StartStoryRun();
         }
 
@@ -70,6 +71,7 @@ namespace PhoenicianJourney.UI
                 StopCoroutine(transition);
             transition = null;
             ReleaseBlurredFrame();
+            RestoreCursor();
             storyAudio?.StopAll();
             harborMotion?.Dispose();
             GetComponent<UIDocument>().rootVisualElement?.UnregisterCallback<GeometryChangedEvent>(FitFrame);
@@ -446,10 +448,6 @@ namespace PhoenicianJourney.UI
             button.style.top = Length.Percent(y);
             button.style.width = Length.Percent(width);
             button.style.height = Length.Percent(height);
-            var pointer = new VisualElement { pickingMode = PickingMode.Ignore };
-            pointer.AddToClassList("story-pointer");
-            pointer.style.backgroundImage = Artwork("pointer-icon");
-            button.Add(pointer);
             button.RegisterCallback<PointerEnterEvent>(_ =>
             {
                 if (controls.enabledInHierarchy)

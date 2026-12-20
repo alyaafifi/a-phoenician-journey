@@ -50,5 +50,17 @@ namespace PhoenicianJourney.Tests
             Assert.That(storyAudio.AmbiencePlaying, Is.False);
             Assert.That(storyAudio.CurrentVoice, Is.Null);
         }
+
+        [Test]
+        public void EveryCarpentryLineAndActionSoundLoads()
+        {
+            foreach (var cue in new[] { "carpentry-call", "carpentry-greeting", "carpentry-measure", "carpentry-select", "carpentry-saw", "carpentry-ready", "carpentry-marking", "carpentry-marked", "carpentry-lift", "carpentry-insert", "carpentry-carve", "carpentry-fit", "carpentry-drill", "carpentry-peg", "carpentry-hammer", "carpentry-praise", "carpentry-complete" })
+                Assert.That(storyAudio.PlayDialogue(cue), Is.GreaterThan(0f), cue);
+            foreach (var cue in new[] { "cord-pull", "saw-stroke", "awl-scratch", "tenon-knock", "chisel-strike", "plank-fit", "plank-gap", "peg-insert", "mallet-peg", "cargo-thud", "cargo-knock", "rope-tie", "coins", "sail-waves", "harbor-bell" })
+            {
+                storyAudio.PlayEffect(cue);
+                Assert.That(storyAudio.LastEffect, Is.EqualTo(cue), "missing effect " + cue);
+            }
+        }
     }
 }

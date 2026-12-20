@@ -112,6 +112,23 @@ namespace PhoenicianJourney.Audio
             return voice.Source.clip == null ? 0f : voice.Source.clip.length;
         }
 
+        /// <summary>The last action sound played, for tests.</summary>
+        public string LastEffect { get; private set; }
+
+        /// <summary>
+        /// Plays a short action sound (saw, mallet, rope) from Resources/Audio/Effects on top of
+        /// anything else, without cutting the voice. Repeated sounds may overlap, like real strokes.
+        /// </summary>
+        public void PlayEffect(string cue, float volume = .8f)
+        {
+            EnsureChannels();
+            var clip = Clip(cue, "Audio/Effects/");
+            if (clip == null)
+                return;
+            effects.Source.PlayOneShot(clip, volume);
+            LastEffect = cue;
+        }
+
         public void PlayEndingEffect(string cue)
         {
             EnsureChannels();

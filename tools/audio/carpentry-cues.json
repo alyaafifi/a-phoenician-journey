@@ -1,0 +1,140 @@
+{
+  "description": "Sprint 3 carpentry: the shipwright speaks each step.",
+  "outputDir": "unity/Assets/Resources/Audio/Dialogue",
+  "outputFormat": "pcm_24000",
+  "voices": {
+    "shipwright": {
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "note": "Callum (premade, husky, middle-aged), the shipwright, same voice and settings as shipwright-demo.",
+      "modelId": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.72,
+        "style": 0,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      }
+    }
+  },
+  "cues": [
+    {
+      "id": "carpentry-call",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "You there! Lend me a hand with this hull, will you?",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-greeting",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "The cedar for Egypt is set aside. I need a plank for this boat. Take my cord and measure along the hull.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-measure",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Stretch the cord to the far chalk mark.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-select",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Slide the cord along the timber. Avoid splits and knots.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-saw",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Saw up and down in long strokes along the chalk line.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-ready",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Two clean cuts! That's our plank. Next we'll mark where it joins the hull.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-marking",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Scratch a mark on the seam above each pocket.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-marked",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Both marks line up. Lift the new plank so we can reach the pockets below.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-lift",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Those rectangular pockets are mortises. Each holds half a wooden connector called a tenon.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-insert",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Push a tenon into each pocket, half sticking out.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-carve",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Widen or deepen each pocket to match the outline.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-fit",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Press the plank down over the tenons. No gaps.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-drill",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Slide the bow back and forth. Stop when the ring turns green.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-peg",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Push a peg into each hole.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-hammer",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Tap each peg flush with the mallet.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-praise",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "Let me see that seam. No daylight between the planks, and each peg passes through a tenon.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "carpentry-complete",
+      "type": "speech",
+      "voice": "shipwright",
+      "text": "A tight seam and four solid pegs!",
+      "normalizePeak": 0.85
+    }
+  ]
+}

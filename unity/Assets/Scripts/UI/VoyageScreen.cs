@@ -52,6 +52,7 @@ namespace PhoenicianJourney.UI
         private readonly Action ending;
         private readonly StoryAudio audio;
         private bool routeReadySpoken;
+        private int briefingSpoken = -1;
         private Action exit;
         private View view;
         private int briefingStep;
@@ -133,6 +134,7 @@ namespace PhoenicianJourney.UI
                     else
                     {
                         briefingStep = 0;
+                        briefingSpoken = -1;
                         Show(View.Briefing);
                     }
 
@@ -255,6 +257,18 @@ namespace PhoenicianJourney.UI
                 return;
             }
 
+            if (next == View.Briefing)
+            {
+                // The harbor worker reads each briefing frame once as the player clicks through.
+                if (briefingStep != briefingSpoken)
+                {
+                    briefingSpoken = briefingStep;
+                    Say($"voyage-briefing-{briefingStep + 1}");
+                }
+
+                return;
+            }
+
             if (next == View.Route)
             {
                 bool ready = session.Route.Count == VoyageOrder.StopCount;
@@ -311,6 +325,9 @@ namespace PhoenicianJourney.UI
         }
 
         private void Say(string cue) => audio?.PlayDialogue(cue);
+
+        // Short real-world action sounds (cargo landing, rope, coins, sail, bell).
+        private void Sound(string cue) => audio?.PlayEffect(cue);
 
         private void SetArt(string id) => stage.style.backgroundImage = new StyleBackground(Art(id));
 
