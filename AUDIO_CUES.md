@@ -181,3 +181,7 @@ generated on Programmer B's free plan, so the credits or the presentation must
 credit ElevenLabs, for example "Voices generated with ElevenLabs (elevenlabs.io)". See [ElevenLabs billing and usage terms](https://elevenlabs.io/docs/overview/administration/billing).
 See [Apple’s macOS license agreements](https://www.apple.com/legal/sla/) for the
 terms on system voices used in local previews.
+
+## Homeward storm and return to class
+
+The ten seconds at sea span pages 63–65. `Audio/Ending/squall.wav` starts on page 63. The 11.05-second mono mix includes the old squall from commit 3f62355, the harbor waves and synthesized rain. Quieter slowed thunder rolls underneath the buildup. The strongest thunder arrives near the lightning on page 65. The sound trails off over the raised book on page 66 before `desk.wav` plays on page 67. The spoken warning still starts on page 64. Skip stops the effects.

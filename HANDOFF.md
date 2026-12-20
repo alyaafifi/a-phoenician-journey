@@ -31,6 +31,15 @@
 
 ## Entries
 
+### Animate the homeward finale and extend the storm to ten seconds
+
+- **Status** Ready for this commit. The user authorized the commit, merge and push to main, then chose the ten-second storm before publication.
+- **Recorded at** 2026-12-20T21:22:09+02:00. Git author and committer are anthonymerhy. Git author date is 2026-12-20T21:22:09+02:00.
+- **Work by** Codex at the user's request. The user chose a cinematic storm, gentle classroom movement, the existing paintings and a ten-second storm with the classroom pacing preserved.
+- **Changes** HarborStory.Ending.cs renders a non-interactive EndingMotion layer under the controls using the new EndingMotion.shader and Unity metadata. Pages 63–65 run for 5.6, 2.9 and 1.5 seconds, bringing the ending to about 31.25 seconds. The new squall.wav starts on page 63. AUDIO_CUES.md documents the mix. Voices retain their original speed. Rain at two depths, waves, sail and cloak movement, camera roll and a lightning wash lead into the raised book. The desk impact settles into the painted POW frame. Classroom poses use brief dissolves, focus recovery, dust and restrained camera moves. Pages 72–73 close a continuous eyelid mask over page 71. Page 74 fades up the original page 75 lettering. Reduced motion and unsupported graphics retain the original stills. HarborStory releases the layer on disable, Skip and completion.
+- **Tradeoffs** The original facial poses and book poses remain illustrations. No generated replacement art or lip sync. Mask coordinates depend on the original layout. Recheck after artwork changes.
+- **Verification** On macOS Unity 6000.6.8f1 all seven EndingTests and StoryAudioTests passed, including a ten-second timing assertion, replay, Skip, cleanup, reduced motion, restart and harbor return. The initial cinematic render check sampled three moments per beat. Both updated Mac builds are in unity/Builds/CinematicStorm. Only the local preview bypasses the story. Windows and hardware performance remain untested.
+
 ### Slow the homeward finale and show finished cedar joints after carpentry
 
 - **Status** Ready for this commit on main. The user authorized the handoff, commit and push before work on the cinematic ending.

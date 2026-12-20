@@ -166,6 +166,7 @@ namespace PhoenicianJourney.Tests
             Deliver();
             var original = Session;
             var frame = root.Q("story-frame");
+            float stormStart = 0;
             for (int page = 63; page <= 75; page++)
             {
                 string id = "p" + page;
@@ -173,11 +174,22 @@ namespace PhoenicianJourney.Tests
                 while (frame.style.backgroundImage.value.texture?.name != id && Time.realtimeSinceStartup < end)
                     yield return null;
                 Assert.AreEqual(id, frame.style.backgroundImage.value.texture?.name);
+                if (page == 63) stormStart = Time.unscaledTime;
+                if (page == 66) Assert.That(Time.unscaledTime - stormStart, Is.EqualTo(10f).Within(.5f));
+                if (page == 75) Assert.IsNull(root.Q("ending-motion"));
+                else if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
+                {
+                    var motion = root.Q("ending-motion");
+                    Assert.IsNotNull(motion);
+                    Assert.AreEqual(PickingMode.Ignore, motion.pickingMode);
+                    Assert.IsTrue(motion.style.backgroundImage.value.renderTexture.IsCreated());
+                }
                 if (page == 71) StringAssert.Contains("Kition", root.Q<Label>("ending-caption").text);
             }
             Click("ending-replay");
             yield return null;
             Click("ending-skip");
+            Assert.IsNull(root.Q("ending-motion"));
             Click("ending-harbor");
             Assert.AreSame(original, Session);
             Assert.AreEqual(5, Session.Receipts.Count);
@@ -185,6 +197,7 @@ namespace PhoenicianJourney.Tests
             Click("ship-load");
             Click("voyage-skip");
             Click("ending-skip");
+            Assert.IsNull(root.Q("ending-motion"));
             Click("ending-restart");
             yield return null;
             Assert.AreNotSame(original, Session);
@@ -198,7 +211,9 @@ namespace PhoenicianJourney.Tests
         {
             VoyageScreen.ReduceMotion = true;
             Deliver();
+            Assert.IsNull(root.Q("ending-motion"));
             Click("ending-skip");
+            Assert.IsNull(root.Q("ending-motion"));
             yield return new WaitForSecondsRealtime(1.9f);
             Assert.AreEqual("p75", root.Q("story-frame").style.backgroundImage.value.texture.name);
             Assert.IsNull(root.Q("ending-skip"));

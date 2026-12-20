@@ -23,6 +23,7 @@ namespace PhoenicianJourney.UI
         private VoyageScreen voyage;
         private VoyageSession voyageSession;
         private Coroutine transition;
+        private EndingMotion endingMotion;
         private Texture2D blurredFrame;
         private StoryAudio storyAudio;
         private TradeState trade;
@@ -74,6 +75,7 @@ namespace PhoenicianJourney.UI
             RestoreCursor();
             storyAudio?.StopAll();
             harborMotion?.Dispose();
+            ReleaseEndingMotion();
             GetComponent<UIDocument>().rootVisualElement?.UnregisterCallback<GeometryChangedEvent>(FitFrame);
         }
 
