@@ -31,6 +31,35 @@
 
 ## Entries
 
+### Voice the shipwright and loading briefing, add action sounds, and use the gold arrow cursor
+
+- **Status** Ready for this commit. The user tried the build and authorized commit and push.
+- **Recorded at** 2026-12-20T19:25:00+02:00
+- **Work by** Claude Code at the request of Programmer B (alyaafifi). Git author and committer alyaafifi. Git author date 2026-12-20T19:25:00+02:00.
+- **Purpose** The user asked for the carpentry minigame to be voiced and for real-life sounds when sawing, tying ropes, hammering and the other actions. After listening, the user asked for loading to open with a voice like carpentry does, and for the designed gold arrow in the harbor to actually be usable.
+- **Changes**
+  - `tools/audio/carpentry-cues.json` adds 17 shipwright lines (Callum, as in `shipwright-demo`). Each step's on-screen line is voiced, or a short spoken version of the instruction. The WAVs are in `Resources/Audio/Dialogue` (24 kHz mono, LFS).
+  - `tools/audio/effects-cues.json` adds 15 action sounds in the new `Resources/Audio/Effects` folder (48 kHz, LFS).
+  - `StoryAudio.PlayEffect(cue, volume)` plays an effect as a one-shot without cutting the voice, and records `LastEffect` for tests.
+  - `CarpentryScreen.Paint` speaks each step once per visit (`carpentry-<step>`). It skips the demo, which has its own timed line, the bench intro and the inspect pause. Closing the screen now stops any line. Sounds play on the cord reaching the mark, each saw stroke, each awl mark, tenon and peg seated, each chisel strike (and the demo's first blow), the fit result and each mallet tap.
+  - `VoyageScreen` plays a thud or knock when stowing, rope when a load is tied, coins on a match, sail and waves on Set sail, and a bell at each port.
+  - `voyage-cues.json` adds `voyage-briefing-1` to `-3`, Chris reading the three loading briefing frames. `VoyageScreen` plays each frame's line once as the player clicks Continue, and resets when the briefing reopens.
+  - `HarborStory.Cursor.cs` makes the gold arrow (`Harbor2D/pointer-icon`) the mouse cursor while the 2D story runs, and restores the system cursor when it ends. It makes a 40 px readable copy on the GPU, so the artwork's import settings are unchanged. The hover badge that showed the same arrow in a hotspot's corner, which looked clickable but wasn't, is removed from `HarborStory.AddHotspot` and `Harbor.uss`.
+  - `StoryAudioTests` adds a test that every new line and sound loads. The voyage voice test now checks the three briefing lines.
+  - `AUDIO_CUES.md` lists both cue sheets with clip lengths and triggers.
+- **Decisions**
+  - Programmer A's carpentry files get only small single-line hooks, so they are easy to merge. The synthesized bow-drill scrape is kept.
+  - Voice lines play when a step opens, not on every retry hint, so they don't repeat while the player tries again.
+- **Security** The key was entered at a hidden prompt in a temporary script outside the repository and cleared afterwards. No key is in the repository.
+- **Verification** Unity 6000.6.8f1 batch runs on 20 December 2026.
+  - Edit Mode: 41 of 41 passed.
+  - Play Mode: 25 of 25 passed, with the 3 explicit screenshot captures skipped.
+  - The Windows 2D story build succeeded (254 MB) with the briefing voice and cursor.
+  - The user listened to the carpentry and action sounds, then tried the briefing voice and the cursor in the game, and approved both.
+- **Follow-up**
+  - Check the arrow cursor's size on a high-resolution screen. Batch tests cannot show the hardware cursor.
+  - All clips were made on the ElevenLabs free plan, so credit ElevenLabs and keep use non-commercial.
+
 ### Voice the ending, shipwright and voyage, and let a dropped cargo swap merchants
 
 - **Status** Ready for this commit. The user authorized commit and push.

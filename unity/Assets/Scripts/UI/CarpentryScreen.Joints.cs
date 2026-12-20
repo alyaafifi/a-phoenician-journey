@@ -186,6 +186,7 @@ namespace PhoenicianJourney.UI
             Vector2 pos = targets[index];
             filled |= 1 << index;
             guides[index].style.display = DisplayStyle.None;
+            Sound(step == Step.Marking ? "awl-scratch" : step == Step.Insert ? "tenon-knock" : "peg-insert");
             if (step == Step.Marking)
                 Piece("scratch", pos.x - .2f, 49, .4f, 7).style.backgroundColor = new Color(.26f, .08f, .04f);
             else if (step == Step.Insert)
@@ -229,7 +230,11 @@ namespace PhoenicianJourney.UI
                     audio?.StopVoice();
                     Carve();
                 }
-                else screen.style.backgroundImage = Art(frame == 1 ? "strike" : frame == 2 ? "chips" : "carved");
+                else
+                {
+                    if (frame == 1) Sound("chisel-strike");
+                    screen.style.backgroundImage = Art(frame == 1 ? "strike" : frame == 2 ? "chips" : "carved");
+                }
             }).StartingIn(frameMs).Every(frameMs);
         }
 
@@ -276,6 +281,7 @@ namespace PhoenicianJourney.UI
             }
             history.Push((j, wider));
             values[j]++;
+            Sound("chisel-strike");
             if (values[j] > Size) corrected[j] = true;
             Carve();
             var chisel = work.Q("chisel");
@@ -351,6 +357,7 @@ namespace PhoenicianJourney.UI
                 else if (widths[j] < Size) issues.Add(side + " pocket is too narrow. Widen it.");
                 else issues.Add(side + " pocket is too shallow. Deepen it.");
             }
+            Sound(issues.Count == 0 ? "plank-fit" : "plank-gap");
             if (issues.Count == 0) Lock(Step.Drill);
             else
             {
@@ -398,6 +405,7 @@ namespace PhoenicianJourney.UI
         {
             var p = targets[i];
             filled |= 1 << i;
+            Sound("mallet-peg");
             guides[i].RemoveFromHierarchy();
             work.Q("pin-" + i).RemoveFromHierarchy();
             work.Q("hole-" + i).RemoveFromHierarchy();

@@ -1,0 +1,129 @@
+{
+  "description": "Action sounds for the carpentry, loading and voyage minigames.",
+  "outputDir": "unity/Assets/Resources/Audio/Effects",
+  "outputFormat": "pcm_24000",
+  "sfxOutputFormat": "pcm_48000",
+  "voices": {},
+  "cues": [
+    {
+      "id": "cord-pull",
+      "type": "sfx",
+      "durationSeconds": 1,
+      "promptInfluence": 0.7,
+      "text": "A thin hemp measuring cord pulled taut along a wooden ship hull and plucked once, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "saw-stroke",
+      "type": "sfx",
+      "durationSeconds": 0.8,
+      "promptInfluence": 0.7,
+      "text": "One single stroke of an ancient bronze hand saw cutting through cedar wood, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "awl-scratch",
+      "type": "sfx",
+      "durationSeconds": 0.7,
+      "promptInfluence": 0.7,
+      "text": "A sharp metal awl scratching a short line into a wooden plank, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "tenon-knock",
+      "type": "sfx",
+      "durationSeconds": 0.8,
+      "promptInfluence": 0.7,
+      "text": "A small hardwood block pushed and knocked snugly into a tight wooden slot, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "chisel-strike",
+      "type": "sfx",
+      "durationSeconds": 0.8,
+      "promptInfluence": 0.7,
+      "text": "One wooden mallet blow driving a chisel into cedar, small wood chips falling, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "plank-fit",
+      "type": "sfx",
+      "durationSeconds": 1,
+      "promptInfluence": 0.7,
+      "text": "A heavy wooden plank pressed down onto wooden pegs, seating with one solid snug thud, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "plank-gap",
+      "type": "sfx",
+      "durationSeconds": 1,
+      "promptInfluence": 0.7,
+      "text": "A heavy wooden plank pressed onto wooden pegs that do not fit, a hollow knock and a short rattle, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "peg-insert",
+      "type": "sfx",
+      "durationSeconds": 0.6,
+      "promptInfluence": 0.7,
+      "text": "A round wooden peg pushed into a drilled hole in wood, short tight squeak, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "mallet-peg",
+      "type": "sfx",
+      "durationSeconds": 0.6,
+      "promptInfluence": 0.7,
+      "text": "A wooden mallet tapping a wooden peg flush into a plank, one solid knock, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "cargo-thud",
+      "type": "sfx",
+      "durationSeconds": 0.8,
+      "promptInfluence": 0.7,
+      "text": "A heavy cloth bundle or wooden crate set down on a wooden ship deck, one solid thud, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "cargo-knock",
+      "type": "sfx",
+      "durationSeconds": 0.7,
+      "promptInfluence": 0.7,
+      "text": "A light wooden bump and a short scrape as a crate slides back across a deck, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "rope-tie",
+      "type": "sfx",
+      "durationSeconds": 1.2,
+      "promptInfluence": 0.7,
+      "text": "A thick hemp rope pulled tight and knotted around cargo, creaking fibers, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "coins",
+      "type": "sfx",
+      "durationSeconds": 0.8,
+      "promptInfluence": 0.7,
+      "text": "A few small ancient metal coins clinking into a palm, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "sail-waves",
+      "type": "sfx",
+      "durationSeconds": 3,
+      "promptInfluence": 0.7,
+      "text": "A large canvas sail catching the wind and flapping, wooden ship creaking as it moves off, waves against the hull, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "harbor-bell",
+      "type": "sfx",
+      "durationSeconds": 1.5,
+      "promptInfluence": 0.7,
+      "text": "A single bronze bell struck once at a small ancient harbor, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    }
+  ]
+}

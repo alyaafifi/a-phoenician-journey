@@ -349,6 +349,7 @@ namespace PhoenicianJourney.UI
             switch (result)
             {
                 case VoyageFailure.None:
+                    Sound("coins");
                     flaggedGoods.Remove(good);
                     message = $"{VoyageOrder.Good(good).Name} will go to {VoyageOrder.Port(port).Name}.";
                     if (displaced != null)
@@ -613,6 +614,7 @@ namespace PhoenicianJourney.UI
 
             dispatched?.Invoke();
             Show(View.Sailing);
+            Sound("sail-waves");
         }
 
         // Sailing, delivery and return
@@ -694,6 +696,7 @@ namespace PhoenicianJourney.UI
             }
 
             var port = session.Itinerary[session.Delivered - 1];
+            Sound("harbor-bell");
             PlaceShipAt(port);
             layer.Q($"port-{port}")?.AddToClassList("is-delivered");
             hint.text = string.Join("\n", session.Receipts);

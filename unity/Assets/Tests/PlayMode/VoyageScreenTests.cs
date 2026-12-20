@@ -184,8 +184,15 @@ namespace PhoenicianJourney.Tests
             screen.Open(() => closed++);
             yield return null;
 
-            Assert.That(audio.CurrentVoice, Is.Null, "the illustrated briefing has no voice");
-            yield return PassBriefing();
+            Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-briefing-1"), "the foreman greets the player as loading opens");
+            Click("voyage-continue");
+            yield return null;
+            Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-briefing-2"));
+            Click("voyage-continue");
+            yield return null;
+            Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-briefing-3"));
+            Click("voyage-start-loading");
+            yield return null;
             Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-load"));
             yield return StowAll();
             Assert.That(audio.CurrentVoice, Is.EqualTo("voyage-tie"));
