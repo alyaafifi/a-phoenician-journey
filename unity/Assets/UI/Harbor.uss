@@ -979,37 +979,36 @@
     padding: 0;
     border-width: 2px;
     border-radius: 8px;
-    border-color: rgba(255, 230, 179, 0);
+    border-color: #ffd478;
+    background-color: rgba(46, 22, 34, 0.78);
+    align-items: center;
+    justify-content: center;
+}
+
+.voyage-zone.is-filled {
+    border-color: rgba(255, 212, 120, 0.32);
     background-color: rgba(0, 0, 0, 0);
 }
 
 .voyage-zone:hover, .voyage-zone:focus {
-    border-color: #ffe6b3;
-    background-color: rgba(255, 230, 179, 0.16);
+    border-color: #fff5cf;
+    background-color: rgba(117, 62, 26, 0.94);
 }
 
 .voyage-zone-label {
-    display: none;
-    position: absolute;
-    bottom: 100%;
-    left: -40%;
-    right: -40%;
-    padding: 2px 4px;
-    border-radius: 4px;
-    background-color: rgba(32, 20, 27, 0.92);
-    color: #fff1dd;
-    font-size: 12px;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    color: #fff1ce;
+    font-size: 14px;
+    -unity-font-style: bold;
     white-space: normal;
     -unity-text-align: middle-center;
 }
 
-.voyage-zone:hover > .voyage-zone-label, .voyage-zone:focus > .voyage-zone-label {
-    display: flex;
-}
-
 .voyage-zone.is-wrong {
     border-color: #ff7b6b;
-    background-color: rgba(255, 90, 70, 0.22);
+    background-color: rgba(120, 32, 34, 0.9);
 }
 
 .voyage-zone.is-flash {

@@ -31,6 +31,14 @@
 
 ## Entries
 
+### Keep cargo drop locations visible while loading
+
+- **Status** Ready for this commit. Recorded at 2026-12-22T00:29:08+02:00. Work by Codex at the user's request. The user approved committing and pushing to main.
+- **Git author and committer** anthonymerhy. Git author date 2026-12-22T00:33:14+02:00.
+- **Changes** In `VoyageScreen.Deck.cs` and `Harbor.uss`, the loading prompt points players toward six gold outlines. Empty spots show location names and brighten on hover or focus. Occupied spots dim and hide their labels so cargo remains visible. Undo restores the label.
+- **Decision** The user chose location names to help players find targets while keeping the cargo matching puzzle intact. Labels ignore pointer events.
+- **Verification** Added visibility and undo coverage in `VoyageScreenTests.cs`. All 10 Unity Play Mode voyage tests and captures passed in an isolated copy. Reviewed loading at 1024×768, 1280×720 and 1920×1080. Mac build succeeded in `unity/Builds/CargoTargets`. The standalone app has not been playtested.
+
 ### Voice the dyer, add dyeing sounds, and celebrate two- and three-star results
 
 - **Status** Ready for this commit. The user authorized commit and push.

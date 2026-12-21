@@ -8,7 +8,7 @@ namespace PhoenicianJourney.UI
 {
     public sealed partial class VoyageScreen
     {
-        private const string StowPrompt = "Drag one roll or crate from the quay onto the ship. Select it to see where it belongs.";
+        private const string StowPrompt = "Drag cargo from the quay to a gold outline on the ship. Select a piece for a clue.";
         private const string SecurePrompt = "Pull the rope from the first ring across the cargo to the matching ring.";
 
         // Page 58 layout in percentages of the stage, measured from the top left. The bow points left.
@@ -147,9 +147,16 @@ namespace PhoenicianJourney.UI
             zone.style.top = P(area.y - area.height / 2f);
             zone.style.width = P(area.width);
             zone.style.height = P(area.height);
-            var label = new Label(SlotNames[slot]) { pickingMode = PickingMode.Ignore };
-            label.AddToClassList("voyage-zone-label");
-            zone.Add(label);
+            if (VoyageOrder.Pieces.Any(piece => session.SlotOf(piece) == slot))
+            {
+                zone.AddToClassList("is-filled");
+            }
+            else
+            {
+                var label = new Label(SlotNames[slot]) { pickingMode = PickingMode.Ignore };
+                label.AddToClassList("voyage-zone-label");
+                zone.Add(label);
+            }
             layer.Add(zone);
         }
 

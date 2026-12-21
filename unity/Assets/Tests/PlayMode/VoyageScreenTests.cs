@@ -392,6 +392,36 @@ namespace PhoenicianJourney.Tests
         }
 
         [UnityTest]
+        public IEnumerator DropZonesAreVisibleBeforeSelectionAndAfterUndo()
+        {
+            yield return PassBriefing();
+            void CheckZones()
+            {
+                var zones = root.Query<Button>(className: "voyage-zone").ToList();
+                Assert.That(zones.Count, Is.EqualTo(VoyageOrder.PieceCount));
+                foreach (var zone in zones)
+                {
+                    Assert.That(zone.resolvedStyle.borderTopColor.a, Is.GreaterThan(0.5f), zone.name);
+                    Assert.That(zone.resolvedStyle.borderTopWidth, Is.Positive, zone.name);
+                    var label = zone.Q<Label>(className: "voyage-zone-label");
+                    Assert.That(label.text, Is.EqualTo(zone.tooltip));
+                    Assert.That(label.worldBound.height, Is.Positive, zone.name);
+                    Assert.That(label.pickingMode, Is.EqualTo(PickingMode.Ignore));
+                }
+            }
+
+            CheckZones();
+            Click("piece-Cedar");
+            Click("zone-Hatch");
+            yield return null;
+            Assert.That(Find("zone-Hatch").Q(className: "voyage-zone-label"), Is.Null);
+            Assert.That(root.Query(className: "voyage-zone-label").ToList().Count, Is.EqualTo(5));
+            Click("voyage-undo");
+            yield return null;
+            CheckZones();
+        }
+
+        [UnityTest]
         public IEnumerator DraggingPlacesOnlyOnAZone()
         {
             yield return PassBriefing();
