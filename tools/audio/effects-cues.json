@@ -1,5 +1,5 @@
 {
-  "description": "Action sounds for the carpentry, loading and voyage minigames.",
+  "description": "Action sounds for the dye, carpentry, loading and voyage minigames.",
   "outputDir": "unity/Assets/Resources/Audio/Effects",
   "outputFormat": "pcm_24000",
   "sfxOutputFormat": "pcm_48000",
@@ -124,6 +124,55 @@
       "promptInfluence": 0.7,
       "text": "A single bronze bell struck once at a small ancient harbor, close up, dry recording, no music, no voices, no reverb tail",
       "normalizePeak": 0.8
+    },
+    {
+      "id": "cloth-rustle",
+      "type": "sfx",
+      "durationSeconds": 0.8,
+      "promptInfluence": 0.7,
+      "text": "A thick undyed wool cloak picked up from a wooden table, soft cloth rustle, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "dye-dip",
+      "type": "sfx",
+      "durationSeconds": 1,
+      "promptInfluence": 0.7,
+      "text": "A wool cloth lowered into a clay basin of thick liquid dye, soft splash and the cloth sinking, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "dye-soak",
+      "type": "sfx",
+      "loop": true,
+      "durationSeconds": 4,
+      "promptInfluence": 0.7,
+      "text": "Seamless loop of a cloth held under thick liquid in a clay basin, gentle slow sloshing and small bubbles, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.6
+    },
+    {
+      "id": "dye-lift",
+      "type": "sfx",
+      "durationSeconds": 1.5,
+      "promptInfluence": 0.7,
+      "text": "A soaked wool cloth lifted out of a basin of liquid, water streaming and dripping back into the basin, close up, dry recording, no music, no voices, no reverb tail",
+      "normalizePeak": 0.8
+    },
+    {
+      "id": "stars-good",
+      "type": "sfx",
+      "durationSeconds": 1.6,
+      "promptInfluence": 0.6,
+      "text": "A short bright cheerful success chime, a quick rising arpeggio plucked on an ancient lyre with a soft sparkling shimmer, warm and happy, no voices",
+      "normalizePeak": 0.75
+    },
+    {
+      "id": "stars-great",
+      "type": "sfx",
+      "durationSeconds": 2.5,
+      "promptInfluence": 0.6,
+      "text": "A short joyful triumphant flourish, ancient lyre strummed upward with a small frame drum and bright sparkling bells, celebratory reward sound, no voices",
+      "normalizePeak": 0.75
     }
   ]
 }

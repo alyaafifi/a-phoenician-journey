@@ -146,6 +146,37 @@ effects channel, so they overlap like real strokes and never cut the voice.
 
 The bow drill keeps Programmer A's synthesized scrape from `CarpentryScreen.Drill.cs`.
 
+## Purple dye stall (Harbor2D story)
+
+`tools/audio/dye-cues.json` voices the dyer (Bill, a voice used nowhere else) into
+`Resources/Audio/Dialogue`. The dyeing sounds are in `effects-cues.json`. `dye-soak`
+loops on `StoryAudio`'s effect-loop channel.
+
+| Cue | Plays when | Length |
+|---|---|---|
+| `dye-intro` | Stall opens | 7.5 s |
+| `dye-ready` | First attempt starts (once per visit) | 10.2 s |
+| `dye-perfect` | Result: three stars | 4.6 s |
+| `dye-light` | Result: light purple | 5.0 s |
+| `dye-dark` | Result: dark purple | 4.8 s |
+| `dye-too-soon` | Result: lifted too soon | 5.3 s |
+| `dye-too-long` | Result: left in too long | 4.6 s |
+| `cloth-rustle` | The cloak is grabbed | 0.8 s |
+| `dye-dip` | The cloak enters the bath | 1.0 s |
+| `dye-soak` | Loops while the cloak is under, stops on lift or leaving | 4.0 s |
+| `dye-lift` | The cloak is lifted out | 3.0 s |
+
+## Star celebration (Harbor2D story)
+
+When the dye, carpentry or voyage result shows two or three stars, `StarCelebration`
+bursts gold sparkles around the star row, pulses the earned stars and plays a cheer
+from `effects-cues.json` at 70% volume, under the result voice line.
+
+| Cue | Plays when | Length |
+|---|---|---|
+| `stars-good` | Two stars | 1.6 s |
+| `stars-great` | Three stars | 5.0 s |
+
 ## Generate or regenerate
 
 1. One teammate with an ElevenLabs account creates an API key with Text to Speech, Sound Effects and Voices (read) permissions.

@@ -1,0 +1,70 @@
+{
+  "description": "Purple dye stall: the dyer's voice.",
+  "outputDir": "unity/Assets/Resources/Audio/Dialogue",
+  "outputFormat": "pcm_24000",
+  "voices": {
+    "dyer": {
+      "voiceId": "pqHfZKP75CvOlQylNhV4",
+      "note": "Bill (premade, older, warm and trustworthy), the dyer, who is never shown in the art. A voice not used elsewhere in the story.",
+      "modelId": "eleven_multilingual_v2",
+      "settings": {
+        "stability": 0.55,
+        "similarity_boost": 0.72,
+        "style": 0,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      }
+    }
+  },
+  "cues": [
+    {
+      "id": "dye-intro",
+      "type": "speech",
+      "voice": "dyer",
+      "text": "Those are murex shells in the basket. The dye starts with a substance from a gland inside the snail.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "dye-ready",
+      "type": "speech",
+      "voice": "dyer",
+      "text": "It took many snails and skilled work to prepare this bath. Dip the cloak and hold it there. Lift it out when the marker reaches green.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "dye-perfect",
+      "type": "speech",
+      "voice": "dyer",
+      "text": "That's the purple we wanted. The prepared batch is ready for the ship.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "dye-light",
+      "type": "speech",
+      "voice": "dyer",
+      "text": "The purple came out light. The prepared batch is ready for the ship.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "dye-dark",
+      "type": "speech",
+      "voice": "dyer",
+      "text": "The purple came out dark. The prepared batch is ready for the ship.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "dye-too-soon",
+      "type": "speech",
+      "voice": "dyer",
+      "text": "Too soon. The wool barely took the dye. Try again.",
+      "normalizePeak": 0.85
+    },
+    {
+      "id": "dye-too-long",
+      "type": "speech",
+      "voice": "dyer",
+      "text": "Too long. The purple came out too dark. Try again.",
+      "normalizePeak": 0.85
+    }
+  ]
+}

@@ -25,6 +25,7 @@ namespace PhoenicianJourney.Audio
         private readonly HashSet<string> reportedMissing = new HashSet<string>();
         private Channel voice;
         private Channel effects;
+        private Channel effectLoop;
         private Channel clock;
         private Channel traffic;
         private Channel waves;
@@ -79,6 +80,7 @@ namespace PhoenicianJourney.Audio
 
             voice = new Channel(transform, "Voice", loop: false) { BaseVolume = VoiceVolume };
             effects = new Channel(transform, "Effects", loop: false) { BaseVolume = EffectVolume };
+            effectLoop = new Channel(transform, "Effect Loop", loop: true) { BaseVolume = 0.7f };
             clock = new Channel(transform, "Ambience Clock", loop: true) { BaseVolume = ClockVolume };
             traffic = new Channel(transform, "Ambience Traffic", loop: true) { BaseVolume = TrafficVolume };
             waves = new Channel(transform, "Ambience Waves", loop: true) { BaseVolume = 0.36f };
@@ -127,6 +129,22 @@ namespace PhoenicianJourney.Audio
                 return;
             effects.Source.PlayOneShot(clip, volume);
             LastEffect = cue;
+        }
+
+        /// <summary>The looping action sound playing now (a cloak soaking in dye), for tests.</summary>
+        public string EffectLoop => EnsureChannels() && effectLoop.Source.isPlaying ? effectLoop.Source.clip.name : null;
+
+        /// <summary>Loops an action sound from Resources/Audio/Effects until StopEffectLoop.</summary>
+        public void StartEffectLoop(string cue)
+        {
+            EnsureChannels();
+            StartLoop(effectLoop, cue, "Audio/Effects/");
+        }
+
+        public void StopEffectLoop()
+        {
+            EnsureChannels();
+            effectLoop.Reset();
         }
 
         public void PlayEndingEffect(string cue)
@@ -219,6 +237,7 @@ namespace PhoenicianJourney.Audio
             StopFade();
             StopVoice();
             effects.Reset();
+            effectLoop.Reset();
             clock.Reset();
             traffic.Reset();
             waves.Reset();

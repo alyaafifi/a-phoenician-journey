@@ -518,6 +518,8 @@ namespace PhoenicianJourney.UI
                 star.generateVisualContent += context => DyeScreen.DrawStar(context, star);
                 stars.Add(star);
             }
+
+            StarCelebration.Play(stars, Score, audio);
         }
     }
 }

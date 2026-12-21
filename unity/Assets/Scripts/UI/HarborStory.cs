@@ -58,7 +58,7 @@ namespace PhoenicianJourney.UI
             frame.Clear();
             frame.Add(controls);
             trade = new TradeState();
-            dye = new DyeScreen(frame);
+            dye = new DyeScreen(frame, storyAudio);
             carpentry = new CarpentryScreen(frame, storyAudio);
             // One voyage per story run: progress survives closing the ship screen, and a new run starts fresh.
             voyageSession = new VoyageSession();

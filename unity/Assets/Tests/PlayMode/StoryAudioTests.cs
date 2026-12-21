@@ -3,6 +3,7 @@ using NUnit.Framework;
 using PhoenicianJourney.Audio;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
 namespace PhoenicianJourney.Tests
 {
@@ -61,6 +62,60 @@ namespace PhoenicianJourney.Tests
                 storyAudio.PlayEffect(cue);
                 Assert.That(storyAudio.LastEffect, Is.EqualTo(cue), "missing effect " + cue);
             }
+        }
+        [UnityTest]
+        public IEnumerator TheDyerSpeaksAndTheBathSoundsFollowTheCloak()
+        {
+            var dye = new UI.DyeScreen(new VisualElement(), storyAudio);
+            dye.Open(_ => { });
+            yield return null;
+            Assert.That(storyAudio.CurrentVoice, Is.EqualTo("dye-intro"));
+            dye.Advance();
+            Assert.That(storyAudio.CurrentVoice, Is.EqualTo("dye-ready"));
+            dye.BeginDip();
+            yield return null;
+            Assert.That(storyAudio.LastEffect, Is.EqualTo("dye-dip"));
+            Assert.That(storyAudio.EffectLoop, Is.EqualTo("dye-soak"), "the bath sloshes while the cloak is under");
+            dye.LiftCloak();
+            Assert.That(storyAudio.EffectLoop, Is.Null);
+            Assert.That(storyAudio.LastEffect, Is.EqualTo("dye-lift"));
+            Assert.That(storyAudio.CurrentVoice, Is.EqualTo("dye-too-soon"));
+            dye.Advance();
+            Assert.That(storyAudio.CurrentVoice, Is.EqualTo("dye-too-soon"), "a retry does not repeat the instructions");
+            foreach (var cue in new[] { "dye-perfect", "dye-light", "dye-dark", "dye-too-long" })
+                Assert.That(storyAudio.PlayDialogue(cue), Is.GreaterThan(0f), cue);
+            storyAudio.PlayEffect("cloth-rustle");
+            Assert.That(storyAudio.LastEffect, Is.EqualTo("cloth-rustle"));
+        }
+        [Test]
+        public void TwoOrThreeStarsSparkleAndCheer()
+        {
+            VisualElement Row(int earned)
+            {
+                var row = new VisualElement();
+                for (int i = 0; i < 3; i++)
+                {
+                    var star = new VisualElement();
+                    star.EnableInClassList("is-earned", i < earned);
+                    row.Add(star);
+                }
+                return row;
+            }
+
+            int Sparkles(VisualElement row) => row.Query(className: UI.StarCelebration.SparkleClass).ToList().Count;
+
+            var one = Row(1);
+            UI.StarCelebration.Play(one, 1, storyAudio);
+            Assert.That(Sparkles(one), Is.Zero, "one star stays quiet");
+            Assert.That(storyAudio.LastEffect, Is.Null);
+
+            var two = Row(2);
+            UI.StarCelebration.Play(two, 2, storyAudio);
+            Assert.That(storyAudio.LastEffect, Is.EqualTo("stars-good"));
+            var three = Row(3);
+            UI.StarCelebration.Play(three, 3, storyAudio);
+            Assert.That(storyAudio.LastEffect, Is.EqualTo("stars-great"));
+            Assert.That(Sparkles(three), Is.GreaterThan(Sparkles(two)).And.GreaterThan(0), "three stars sparkle more");
         }
     }
 }
