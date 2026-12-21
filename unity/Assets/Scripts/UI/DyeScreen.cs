@@ -1,4 +1,5 @@
 using System;
+using PhoenicianJourney.Audio;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -48,10 +49,13 @@ namespace PhoenicianJourney.UI
         private Vector2 grabOffset;
         private int pointer = -1;
         private int stars;
+        private readonly StoryAudio audio;
+        private bool readySpoken;
         private float dipStarted;
 
-        public DyeScreen(VisualElement root)
+        public DyeScreen(VisualElement root, StoryAudio audio = null)
         {
+            this.audio = audio;
             overlay = new VisualElement { name = "dye-screen" };
             overlay.AddToClassList("story-controls");
             overlay.AddToClassList("dye-screen");
@@ -154,6 +158,8 @@ namespace PhoenicianJourney.UI
             instruction.text = "Those are murex shells in the basket. The dye starts with a substance from a gland inside the snail.";
             controlsGuide.style.display = DisplayStyle.Flex;
             ShowAction("Start dyeing");
+            readySpoken = false;
+            audio?.PlayDialogue("dye-intro");
         }
 
         public void Advance()
@@ -184,6 +190,7 @@ namespace PhoenicianJourney.UI
                 return;
 
             pointer = evt.pointerId;
+            audio?.PlayEffect("cloth-rustle");
             grabOffset = cloakPosition - PointerPosition(evt.position);
             cloak.CapturePointer(pointer);
             evt.StopPropagation();
@@ -244,6 +251,8 @@ namespace PhoenicianJourney.UI
 
             stage = Stage.Dipping;
             dipStarted = Time.unscaledTime;
+            audio?.PlayEffect("dye-dip");
+            audio?.StartEffectLoop("dye-soak");
             clothLayer.style.height = Length.Percent((BathSurface + 0.045f) * 100);
             cloak.style.unityBackgroundImageTintColor = DyeColors[0];
             meter.style.display = DisplayStyle.Flex;
@@ -344,6 +353,8 @@ namespace PhoenicianJourney.UI
         {
             timer.Pause();
             ReleasePointer();
+            audio?.StopEffectLoop();
+            audio?.PlayEffect("dye-lift");
             stage = Stage.Result;
             int band = BandAt(progress);
             stars = BandStars[band];
@@ -360,6 +371,15 @@ namespace PhoenicianJourney.UI
                 < 3 => "The purple came out light. The prepared batch is ready for the ship.",
                 _ => "The purple came out dark. The prepared batch is ready for the ship.",
             };
+            audio?.PlayDialogue(band switch
+            {
+                0 => "dye-too-soon",
+                6 => "dye-too-long",
+                3 => "dye-perfect",
+                < 3 => "dye-light",
+                _ => "dye-dark",
+            });
+            StarCelebration.Play(ratingStars[0].parent, stars, audio);
             ShowAction(stars == 0 ? "Try again" : "Return to harbor");
         }
 
@@ -367,6 +387,13 @@ namespace PhoenicianJourney.UI
         {
             timer.Pause();
             ReleasePointer();
+            audio?.StopEffectLoop();
+            // The dyer explains the dip once per visit; retries stay quiet until the result.
+            if (!readySpoken)
+            {
+                readySpoken = true;
+                audio?.PlayDialogue("dye-ready");
+            }
             stage = Stage.Ready;
             stars = 0;
             clothLayer.style.height = Length.Percent(100);
@@ -413,6 +440,8 @@ namespace PhoenicianJourney.UI
 
             timer.Pause();
             ReleasePointer();
+            audio?.StopEffectLoop();
+            audio?.StopVoice();
             overlay.style.display = DisplayStyle.None;
             var callback = onClose;
             onClose = null;

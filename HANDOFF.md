@@ -31,6 +31,46 @@
 
 ## Entries
 
+### Voice the dyer, add dyeing sounds, and celebrate two- and three-star results
+
+- **Status** Ready for this commit. The user authorized commit and push.
+- **Recorded at** 2026-12-21T10:10:00+02:00
+- **Work by** Claude Code at the request of Programmer B (alyaafifi). Git author and committer alyaafifi. Git author date 2026-12-21T10:10:00+02:00.
+- **Purpose** After carpentry and loading were voiced, the user asked for the purple dye minigame to get a voice and real sounds too. The user then asked for sparkles and cheerful sounds when one of the three harbor minigames ends with two or three stars.
+- **Changes**
+  - `tools/audio/dye-cues.json` adds 7 lines for the dyer: the murex intro, the dipping instructions and one line per result. The dyer uses Bill (premade, `pqHfZKP75CvOlQylNhV4`), a voice used nowhere else. The WAVs are in `Resources/Audio/Dialogue`.
+  - `effects-cues.json` adds `cloth-rustle`, `dye-dip`, `dye-soak` (a loop) and `dye-lift` to `Resources/Audio/Effects`.
+  - `StoryAudio` adds a looping effect channel (`StartEffectLoop`, `StopEffectLoop`, `EffectLoop` for tests), which `StopAll` also stops.
+  - `DyeScreen` takes an optional `StoryAudio`, which `HarborStory` passes in.
+    - The dyer speaks the intro when the stall opens, and the instructions on the first attempt of each visit only.
+    - The dyer speaks the result line that matches the on-screen text.
+    - Grabbing the cloak rustles. Dipping it splashes and starts the soak loop.
+    - Lifting it stops the loop and plays the drip. Leaving the stall stops the voice and the loop.
+  - `StoryAudioTests` adds a test that follows the dyer's lines and the bath sounds through a too-soon attempt and a retry.
+  - `StarCelebration` (new, `Scripts/UI`) handles two- and three-star results.
+    - It sends gold four-pointed sparkles out from the star row and pulses each earned star.
+    - It plays `stars-good` for two stars, and `stars-great` with about twice as many sparkles for three.
+    - One star or none stays quiet.
+    - The sparkles run on the UI scheduler with unscaled time and remove themselves after 1.3 s.
+    - `DyeScreen.ShowResult`, `CarpentryScreen.Result` and the voyage results call it. The voyage results celebrate once per run, not every time the card is reopened.
+  - `effects-cues.json` adds `stars-good` and `stars-great`. These are short lyre chimes, made with ElevenLabs sound effects.
+  - `StoryAudioTests` adds a test that one star stays quiet, and that two and three stars sparkle and cheer, with more sparkles for three.
+  - `AUDIO_CUES.md` lists the cues with lengths.
+- **Decisions**
+  - Celebrations are limited to the three harbor minigames, at the user's request. The classroom and the ending are unchanged.
+  - The dyer is never shown in the art, so the dyer uses an older voice that is easy to tell apart from the shipwright and the foreman.
+  - Retries don't repeat the instructions.
+  - The first generation run checked the voice list, found the guessed voice ID was wrong and stopped before generating anything. The ID in the cue sheet comes from the user's account.
+- **Security** The key was entered at a hidden prompt in a temporary script outside the repository and cleared afterwards. No key is in the repository.
+- **Verification** Unity 6000.6.8f1 batch runs on 21 December 2026.
+  - Edit Mode: 41 of 41 passed.
+  - Play Mode: 26 of 27 passed, with the 3 explicit screenshot captures skipped. The one failure was the flaky 3D `HarborLoopTests.PlayerSettlesOnTheGroundAtSpawn`, which is unrelated to this change. Every 2D story test passed, including the dye audio and celebration tests.
+  - The Windows 2D story build succeeded (255 MB).
+- **Follow-up**
+  - Listen in the game, and check that the `dye-soak` loop is seamless and not too loud under the voice.
+  - Watch a two-star and a three-star result in each minigame. Check that the sparkles aren't clipped by the card, and that the cheer doesn't cover the result line.
+  - Clips were made on the ElevenLabs free plan, so credit ElevenLabs.
+
 ### Animate the homeward finale and extend the storm to ten seconds
 
 - **Status** Ready for this commit. The user authorized the commit, merge and push to main, then chose the ten-second storm before publication.

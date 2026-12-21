@@ -52,6 +52,7 @@ namespace PhoenicianJourney.UI
         private readonly Action ending;
         private readonly StoryAudio audio;
         private bool routeReadySpoken;
+        private bool celebrated;
         private int briefingSpoken = -1;
         private Action exit;
         private View view;
@@ -441,6 +442,12 @@ namespace PhoenicianJourney.UI
 
             extras.Add(stars);
             extras.Add(new Label(string.Join("\n", reasons)) { name = "voyage-star-reasons" });
+            // Celebrate once, when the results first appear, not every time the card is reopened.
+            if (result != null && !celebrated)
+            {
+                celebrated = true;
+                StarCelebration.Play(stars, result.Stars, audio);
+            }
             AddAction("Head home", () =>
             {
                 if (session.StartReturn() == VoyageFailure.None || session.Phase == VoyagePhase.Returning)
