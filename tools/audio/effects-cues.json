@@ -173,6 +173,14 @@
       "promptInfluence": 0.6,
       "text": "A short joyful triumphant flourish, ancient lyre strummed upward with a small frame drum and bright sparkling bells, celebratory reward sound, no voices",
       "normalizePeak": 0.75
+    },
+    {
+      "id": "thunder-strike",
+      "type": "sfx",
+      "durationSeconds": 2.5,
+      "promptInfluence": 0.75,
+      "text": "A very close, violent lightning strike hitting a wooden ship deck, sharp ear-splitting thunder crack with wood splintering, then a short heavy rumble, no music, no voices",
+      "normalizePeak": 0.95
     }
   ]
 }
