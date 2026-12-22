@@ -15,7 +15,7 @@ namespace PhoenicianJourney.UI
             (65, 1.5f, null, null),
             (66, 1.05f, null, null),
             (67, 0.55f, null, null),
-            (68, 1.1f, null, null),
+            (68, 1.8f, null, null), // Hold the POW long enough to read after the quick slam.
             (69, 3.75f, "Teacher: Good morning, sailor. Enjoy your trip?", "teacher-wake"),
             (70, 4.6f, "Teacher: Perhaps you can tell us where the purple cloth went.", "teacher-question"),
             (71, 4.6f, "You: Kition, on Cyprus. And the cedar went to Egypt.", "student-answer"),
@@ -57,6 +57,8 @@ namespace PhoenicianJourney.UI
                 switch (beat.Page)
                 {
                     case 63: storyAudio.PlayEndingEffect("squall"); break;
+                    // A loud crack on top of the storm mix, timed to the lightning strike.
+                    case 65: storyAudio.PlayEffect("thunder-strike", 1f); break;
                     case 67: storyAudio.PlayEndingEffect("desk"); break;
                     case 69: storyAudio.StartClassroomAmbience(); break;
                     case 74: storyAudio.StopAll(); break;

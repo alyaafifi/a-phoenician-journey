@@ -31,6 +31,28 @@
 
 ## Entries
 
+### Louder lightning strike and a longer POW in the ending
+
+- **Status** Ready for this commit. The user authorized commit and push.
+- **Recorded at** 2026-12-22T11:40:00+02:00
+- **Work by** Claude Code at the request of Programmer B (alyaafifi). Git author and committer alyaafifi. Git author date 2026-12-22T11:40:00+02:00.
+- **Purpose** The user asked for a louder lightning sound in the ending, and said the teacher's POW frame did not appear.
+- **Changes**
+  - `effects-cues.json` adds `thunder-strike` (5.0 s), a close thunder crack with wood splintering, made with ElevenLabs sound effects. `HarborStory.Ending.cs` plays it at full volume on page 65, on top of Programmer A's `squall.wav`, which is unchanged.
+  - Page 68 (POW!) now holds for 1.8 s instead of 1.1 s, which makes the ending 0.7 s longer.
+  - `AUDIO_CUES.md` notes the thunder strike.
+- **Decisions**
+  - The thunder in `squall.wav` sits under the rain and waves. A separate strike makes the lightning louder without also making the rain louder.
+  - A temporary Play Mode probe captured the `EndingMotion` surface on pages 65–69. It showed that POW renders correctly, fully visible, for its whole beat. It was only on screen briefly, right after the 0.55 s slam. The probe was removed before this commit.
+- **Security** The key was entered at a hidden prompt in a temporary script outside the repository and cleared afterwards. No key is in the repository.
+- **Verification** Unity 6000.6.8f1 batch runs on 22 December 2026.
+  - Edit Mode: 41 of 41 passed.
+  - Play Mode: 28 of 28 passed, with the 3 explicit screenshot captures skipped. The run included `EndingTests` and the 10-second storm check.
+  - The Windows 2D story build succeeded (255 MB).
+- **Follow-up**
+  - Listen to the strike's level against the storm and the "Hold on!" line.
+  - If POW still feels missed, consider a punch-in on page 68 in `EndingMotion.shader`.
+
 ### Keep cargo drop locations visible while loading
 
 - **Status** Ready for this commit. Recorded at 2026-12-22T00:29:08+02:00. Work by Codex at the user's request. The user approved committing and pushing to main.
