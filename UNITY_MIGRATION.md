@@ -14,7 +14,7 @@
 | Harbor scene | Generated from the Sprint 1 export: 7 solid meshes, water without collision, 3 stations, and the player at `SPAWN`. |
 | Tests | 23/23 edit-mode and 3/3 play-mode pass, including the whole dye → cargo → ship loop. |
 | Windows build | Built and launched without errors (about 97 MB). |
-| Web build | Not built. Web Build Support needs about 1 GB to download and 5.6 GB on disk. |
+| Web build | Use Build Web (2D story) for Harbor2D. Unity 6000.6.8f1 on Apple silicon reports a 2.11 GB download and 6.52 GB installed for Web Build Support. |
 | Removing the Babylon.js code (`src/`, `index.html`, `package.json`, Vite, Docker, `public/`) | Next step, once Programmer A has opened the Unity project. |
 
 Until the Babylon.js code is removed, it still runs, but don't add features to it.
@@ -22,7 +22,7 @@ Until the Babylon.js code is removed, it still runs, but don't add features to i
 ## Set up your machine (once)
 
 1. **Unity Hub** · Install it from [unity.com/download](https://unity.com/download) and sign in. A free Personal license is fine for a student project.
-2. **Unity editor** · In Unity Hub, install **Unity 6.6 (6000.6.8f1)** exactly, the version in `unity/ProjectSettings/ProjectVersion.txt`. Everyone must use the same version, because a different version upgrades and rewrites project files. Skip the extra modules and the Visual Studio download unless you need them. On a Mac, the editor builds for macOS out of the box; add **Windows Build Support (Mono)** only if you need to make the Windows build. Add **Web Build Support** (5.6 GB on disk) only once we decide to make a browser build. The editor alone needs about 9 GB of free space.
+2. **Unity editor** · In Unity Hub, install **Unity 6.6 (6000.6.8f1)** exactly, the version in `unity/ProjectSettings/ProjectVersion.txt`. Everyone must use the same version, because a different version upgrades and rewrites project files. Skip the extra modules and the Visual Studio download unless you need them. On a Mac, the editor builds for macOS out of the box; add **Windows Build Support (Mono)** only if you need to make the Windows build. Add **Web Build Support** for browser builds. The editor alone needs about 9 GB of free space.
 3. **Code editor** · Use Visual Studio, VS Code with the Unity extension, or Rider. Set it in **Edit ▸ Preferences ▸ External Tools**.
 4. **Git LFS** · Run `git lfs install` once. New `.glb`, `.fbx`, `.blend`, image, audio, and font files are stored in LFS (see `.gitattributes`). Files committed before the migration stay as they are.
 5. **Unity Smart Merge** · Add this to your Git config so scene and prefab conflicts merge by object, not by line. Replace the path with your editor's `UnityYAMLMerge`:
@@ -99,7 +99,13 @@ The dye stall opens a UI Toolkit screen. Select a plain swatch, dip it into the 
   <Unity editor path> -batchmode -nographics -quit -projectPath unity -executeMethod PhoenicianJourney.Editor.BuildScript.BuildWindows -logFile -
   ```
 
-- **Web build (optional)** · Install Web Build Support first, then run **Tools ▸ Phoenician Journey ▸ Build Web**. It writes `unity/Builds/Web/`, which any static web server can host.
+- **Web build (2D story)** · Install Web Build Support for the project editor version, switch to Web, then run **Tools ▸ Phoenician Journey ▸ Build Web (2D story)**. The original **Build Web** command still builds the 3D harbor in `unity/Builds/Web/`. To build the story from the repository root with Unity closed, run
+
+  ```sh
+  "<Unity editor path>" -batchmode -quit -buildTarget WebGL -projectPath "$PWD/unity" -executeMethod PhoenicianJourney.Editor.BuildScript.BuildWebStory -logFile -
+  ```
+
+  Serve `unity/Builds/WebStory/` over HTTP for testing. For itch.io, zip the contents of this folder with `index.html` at the archive root. Keep the source project and any Unity backup folders out of the upload.
 - **Presentation device** · We switched from a browser build to a Windows build because of disk space. If the presentation laptop isn't Windows, we need a macOS build (from a Mac) or the web build. Decide this early.
 
 ## What moved where

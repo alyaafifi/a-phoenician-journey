@@ -41,18 +41,27 @@ namespace PhoenicianJourney.Editor
             Build(BuildTarget.StandaloneWindows64, WindowsOutput, "Windows");
         }
 
-        /// <summary>
-        /// Browser build. Needs the Web Build Support module (about 1 GB download, 5.6 GB on disk).
-        /// </summary>
+        /// <summary>Browser build of the original 3D harbor.</summary>
         [MenuItem("Tools/Phoenician Journey/Build Web")]
         public static void BuildWeb()
+        {
+            BuildBrowserGame(WebOutput, "Web", HarborSceneBuilder.ScenePath);
+        }
+
+        [MenuItem("Tools/Phoenician Journey/Build Web (2D story)")]
+        public static void BuildWebStory()
+        {
+            BuildBrowserGame("Builds/WebStory", "Web 2D story", StoryScenePath);
+        }
+
+        private static void BuildBrowserGame(string output, string label, string scene)
         {
             ApplyCommonSettings();
             // Gzip with a decompression fallback runs on any static server, including the
             // presentation laptop, without special response headers.
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
             PlayerSettings.WebGL.decompressionFallback = true;
-            Build(BuildTarget.WebGL, WebOutput, "Web");
+            Build(BuildTarget.WebGL, output, label, scene);
         }
 
         private static void ApplyCommonSettings()

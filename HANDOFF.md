@@ -31,6 +31,14 @@
 
 ## Entries
 
+### Build the 2D story for itch.io
+
+- **Status** Ready for this commit. Recorded at 2026-12-22T12:25:03+02:00. Work by Codex at the user's request. The user approved committing and pushing to main.
+- **Git author and committer** anthonymerhy. Git author date 2026-12-22T12:45:03+02:00.
+- **Changes** Installed Unity 6000.6.8f1 Web Build Support locally. Added BuildWebStory in `unity/Assets/Editor/BuildScript.cs` targeting Harbor2D in Builds/WebStory. Shared the existing gzip and fallback settings with the 3D command, keeping separate outputs. Updated `UNITY_MIGRATION.md` with build and packaging instructions.
+- **Verification** Built from an isolated copy of 9c91f1f with the new build command. The 63 MB archive in `unity/Builds/Itch/a-phoenician-journey-9c91f1f.zip` passed unzip integrity checks. Tested the extracted ZIP over local HTTP through title, harbor and dyer instructions. Play Mode had 27 passes, 3 explicit skips and a repeatable failure in the separate 3D PlayerSettlesOnTheGroundAtSpawn test.
+- **Publication** The user authorized publishing A Phoenician Journey on itch.io. Uploaded the archive as a free in-browser game, enabled unlisted search and browse, and hid the project in the profile editor. Use the creator dashboard to retrieve the unlisted link. Verified the hosted Unity title controls, persisted settings and published status. Requests without cookies returned the game page with Run game and noindex, and no game link on the profile. Full hosted playthrough and audio remain untested.
+
 ### Louder lightning strike and a longer POW in the ending
 
 - **Status** Ready for this commit. The user authorized commit and push.
