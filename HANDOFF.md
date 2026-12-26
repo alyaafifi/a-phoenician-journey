@@ -31,6 +31,13 @@
 
 ## Entries
 
+### Add the final A Phoenician Journey poster
+
+- **Status** Ready for this commit. Recorded at 2026-12-26T17:56:28+02:00. Codex prepared the handoff and packaged the user's final PowerPoint. The user requested removal of the earlier version and authorized committing and pushing to main.
+- **Git author and committer** anthonymerhy. Git author date 2026-12-26T17:56:28+02:00.
+- **Changes** Use `output/poster-2026/final/A_Phoenician_Journey_Final_Poster.pptx` for the final poster. The file comes directly from the user's attachment. The superseded local A1 draft and its identical working copy were never tracked.
+- **Verification** Compared the poster byte for byte with the attachment and checked the single-slide PowerPoint archive with `unzip -tq`. Both checks passed. No game files changed.
+
 ### Build the 2D story for itch.io
 
 - **Status** Ready for this commit. Recorded at 2026-12-22T12:25:03+02:00. Work by Codex at the user's request. The user approved committing and pushing to main.
